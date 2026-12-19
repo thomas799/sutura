@@ -1,4 +1,5 @@
 export type { UiTextKey } from './config/uiText';
 export { useUiText } from './hooks/useUiText';
 export { useAtlasStore } from './store/useAtlasStore';
-export type { ColorMode, Layer, SecondLanguage } from './types';
+export { useDissectionStore } from './store/useDissectionStore';
+export type { ColorMode, Layer, SecondLanguage, SectionMode } from './types';

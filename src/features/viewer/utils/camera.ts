@@ -1,5 +1,5 @@
-import { CAMERA_VIEWS, type CameraView } from './config';
-import { sceneRegistry } from './sceneRegistry';
+import { CAMERA_VIEWS, type CameraView } from '../config';
+import { sceneRegistry } from '../sceneRegistry';
 
 export const setCameraView = (view: CameraView) => {
   const [x, y, z] = CAMERA_VIEWS[view];

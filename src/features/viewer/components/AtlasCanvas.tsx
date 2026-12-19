@@ -1,5 +1,5 @@
 import { CameraControls } from '@react-three/drei';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, type RootState } from '@react-three/fiber';
 import { Suspense } from 'react';
 
 import { useAtlasStore } from '@/shared';
@@ -14,10 +14,15 @@ const registerControls = (controls: CameraControls | null) => {
 
 const clearSelection = () => useAtlasStore.getState().select(null);
 
+const enableClipping = ({ gl }: RootState) => {
+  gl.localClippingEnabled = true;
+};
+
 export const AtlasCanvas = () => (
   <Canvas
     camera={{ fov: 35, position: [...CAMERA_VIEWS.front] }}
     gl={{ preserveDrawingBuffer: true }}
+    onCreated={enableClipping}
     onPointerMissed={clearSelection}
   >
     <color args={['#1e2430']} attach="background" />

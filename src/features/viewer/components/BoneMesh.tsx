@@ -1,19 +1,26 @@
-import type { BufferGeometry, Object3D } from 'three';
+import { DoubleSide, FrontSide, type Object3D } from 'three';
 
 import type { BoneEntity } from '@/features/atlas-content';
 
+import type { MeshSource } from '../types';
+
 import { GHOST_OPACITY } from '../config';
 import { useBoneAppearance } from '../hooks/useBoneAppearance';
+import { useExplodedPosition } from '../hooks/useExplodedPosition';
 import { useMeshPointerHandlers } from '../hooks/useMeshPointerHandlers';
+import { useSectionPlanes } from '../hooks/useSectionPlanes';
 import { sceneRegistry } from '../sceneRegistry';
 
-type BoneMeshProps = { entity: BoneEntity; geometry: BufferGeometry; source: Object3D };
+type BoneMeshProps = { entity: BoneEntity; source: MeshSource };
 
 const skipRaycast = () => null;
 
-export const BoneMesh = ({ entity, geometry, source }: BoneMeshProps) => {
+export const BoneMesh = ({ entity, source }: BoneMeshProps) => {
   const { color, emissive, isGhost, isHidden } = useBoneAppearance(entity);
   const handlers = useMeshPointerHandlers(entity.id);
+  const planes = useSectionPlanes();
+  const position = useExplodedPosition(source.node.position, source);
+  const isCut = planes.length > 0;
 
   const register = (object: null | Object3D) => {
     if (object) sceneRegistry.objects.set(entity.id, object);
@@ -22,23 +29,26 @@ export const BoneMesh = ({ entity, geometry, source }: BoneMeshProps) => {
 
   return (
     <mesh
-      geometry={geometry}
-      position={source.position}
-      quaternion={source.quaternion}
+      geometry={source.geometry}
+      position={position}
+      quaternion={source.node.quaternion}
       raycast={isGhost ? skipRaycast : undefined}
       ref={register}
       renderOrder={isGhost ? 1 : 0}
-      scale={source.scale}
+      scale={source.node.scale}
       visible={!isHidden}
       {...(isGhost ? {} : handlers)}
     >
+      {/* Remounted when transparency or clipping toggles: three.js caches both in the compiled shader. */}
       <meshStandardMaterial
+        clippingPlanes={planes}
         color={color}
         depthWrite={!isGhost}
         emissive={emissive}
-        key={isGhost ? 'ghost' : 'solid'}
+        key={`${isGhost}-${isCut}`}
         opacity={isGhost ? GHOST_OPACITY : 1}
         roughness={0.75}
+        side={isCut ? DoubleSide : FrontSide}
         transparent={isGhost}
       />
     </mesh>

@@ -8,6 +8,7 @@ type AtlasActions = {
   select: (id: null | string) => void;
   setColorMode: (mode: ColorMode) => void;
   setHovered: (id: null | string) => void;
+  setManyHidden: (ids: string[], isHidden: boolean) => void;
   setSecondLanguage: (language: SecondLanguage) => void;
   show: (id: string) => void;
   showAll: () => void;
@@ -42,6 +43,15 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
   selectedId: null,
   setColorMode: (colorMode) => set({ colorMode }),
   setHovered: (hoveredId) => set({ hoveredId }),
+  setManyHidden: (ids, isHidden) =>
+    set((state) => {
+      const hiddenIds = { ...state.hiddenIds };
+      for (const id of ids) {
+        if (isHidden) hiddenIds[id] = true;
+        else delete hiddenIds[id];
+      }
+      return { hiddenIds };
+    }),
   setSecondLanguage: (secondLanguage) => set({ secondLanguage }),
   show: (id) =>
     set((state) => {

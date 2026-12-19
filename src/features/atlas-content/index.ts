@@ -1,4 +1,4 @@
-export type { AtlasEntity, Bone, BoneEntity, Side, Suture, SutureEntity } from './types';
+export type { AtlasEntity, Bone, BoneEntity, Reference, Side, Suture, SutureEntity } from './types';
 export {
   BONE_ENTITIES,
   BONES,
@@ -6,6 +6,7 @@ export {
   getEntity,
   getEntityDescription,
   getEntityNames,
+  getEntityReferences,
   getEntityTitle,
   getSuturesOfBone,
   resolveBoneMeshId,

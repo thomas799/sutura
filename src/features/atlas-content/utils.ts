@@ -54,6 +54,9 @@ export const resolveBoneMeshId = (boneId: string, preferredSide?: Side) => {
 export const getEntityNames = (entity: AtlasEntity) =>
   entity.kind === 'bone' ? entity.bone.names : entity.suture.names;
 
+export const getEntityReferences = (entity: AtlasEntity) =>
+  entity.kind === 'bone' ? entity.bone.references : entity.suture.references;
+
 export const getEntityDescription = (entity: AtlasEntity, language: SecondLanguage) =>
   (entity.kind === 'bone' ? entity.bone.description : entity.suture.description)[language];
 

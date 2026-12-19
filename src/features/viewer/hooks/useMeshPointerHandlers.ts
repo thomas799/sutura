@@ -1,15 +1,22 @@
 import type { ThreeEvent } from '@react-three/fiber';
 
-import { useAtlasStore } from '@/shared';
+import { useAtlasStore, useDissectionStore } from '@/shared';
 
 import { DRAG_THRESHOLD } from '../config';
-import { focusEntity } from '../utils';
+import { focusEntity } from '../utils/camera';
+import { getSectionPlane, isPointClipped } from '../utils/section';
+
+const isHitClipped = (event: ThreeEvent<MouseEvent | PointerEvent>) => {
+  const { section, sectionOffset } = useDissectionStore.getState();
+  return isPointClipped(getSectionPlane(section, sectionOffset), event.point);
+};
 
 export const useMeshPointerHandlers = (id: string) => {
   const select = useAtlasStore((state) => state.select);
   const setHovered = useAtlasStore((state) => state.setHovered);
 
   const onPointerOver = (event: ThreeEvent<PointerEvent>) => {
+    if (isHitClipped(event)) return;
     event.stopPropagation();
     setHovered(id);
   };
@@ -19,12 +26,14 @@ export const useMeshPointerHandlers = (id: string) => {
   };
 
   const onClick = (event: ThreeEvent<MouseEvent>) => {
+    if (isHitClipped(event)) return;
     event.stopPropagation();
     if (event.delta > DRAG_THRESHOLD) return;
     select(id);
   };
 
   const onDoubleClick = (event: ThreeEvent<MouseEvent>) => {
+    if (isHitClipped(event)) return;
     event.stopPropagation();
     select(id);
     focusEntity(id);

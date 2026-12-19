@@ -12,29 +12,11 @@ export const SkullModel = () => {
     <>
       {BONE_ENTITIES.map((entity) => {
         const source = sources.get(entity.id);
-        return (
-          source && (
-            <BoneMesh
-              entity={entity}
-              geometry={source.geometry}
-              key={entity.id}
-              source={source.node}
-            />
-          )
-        );
+        return source && <BoneMesh entity={entity} key={entity.id} source={source} />;
       })}
       {SUTURE_ENTITIES.map((entity) => {
         const source = sources.get(entity.id);
-        return (
-          source && (
-            <SutureMesh
-              entity={entity}
-              geometry={source.geometry}
-              key={entity.id}
-              source={source.node}
-            />
-          )
-        );
+        return source && <SutureMesh entity={entity} key={entity.id} source={source} />;
       })}
       <BoneLabels sources={sources} />
     </>

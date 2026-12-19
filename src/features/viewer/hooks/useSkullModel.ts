@@ -9,10 +9,8 @@ import { MODEL_URL } from '../config';
 const FALLBACK_NORMAL = new Vector3(0, 0, 1);
 
 // Labels sit on the outermost point of a bone, seen from the skull centre (the scene origin).
-const getLabelAnchor = (mesh: Mesh) => {
-  const normal = new Box3().setFromObject(mesh).getCenter(new Vector3());
-  if (normal.lengthSq() < 1e-4) normal.copy(FALLBACK_NORMAL);
-  normal.normalize();
+const getLabelAnchor = (mesh: Mesh, center: Vector3) => {
+  const normal = center.lengthSq() < 1e-4 ? FALLBACK_NORMAL.clone() : center.clone().normalize();
 
   const position = mesh.geometry.getAttribute('position');
   const vertex = new Vector3();
@@ -43,8 +41,10 @@ export const useSkullModel = () => {
       const mesh = object as Mesh;
       mesh.geometry.computeVertexNormals();
       mesh.updateWorldMatrix(true, false);
-      const { anchor, normal } = getLabelAnchor(mesh);
+      const center = new Box3().setFromObject(mesh).getCenter(new Vector3());
+      const { anchor, normal } = getLabelAnchor(mesh, center);
       sources.set(mesh.name, {
+        center,
         geometry: mesh.geometry,
         labelAnchor: anchor,
         labelNormal: normal,

@@ -9,6 +9,7 @@ import { useAtlasStore, useUiText } from '@/shared';
 import { getBoneNeighbourIds, getBoneSutureIds, getSutureBoneIds } from '../utils';
 import { EntityActions } from './EntityActions';
 import { LinkList } from './LinkList';
+import { SourceList } from './SourceList';
 
 export const InfoPanel = () => {
   const text = useUiText();
@@ -55,6 +56,7 @@ export const InfoPanel = () => {
         <LinkList ids={getSutureBoneIds(entity)} title={text.sutureBones} />
       )}
       <EntityActions id={entity.id} />
+      <SourceList entity={entity} />
     </aside>
   );
 };

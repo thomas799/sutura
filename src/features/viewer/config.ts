@@ -31,6 +31,7 @@ export const CAMERA_VIEWS = {
   back: [0, 0, -DISTANCE],
   bottom: [0, -DISTANCE, 0.001],
   front: [0, 0, DISTANCE],
+  inside: [0, DISTANCE * 0.85, DISTANCE * 0.5],
   left: [DISTANCE, 0, 0],
   right: [-DISTANCE, 0, 0],
   top: [0, DISTANCE, -0.001],
@@ -40,3 +41,19 @@ export type CameraView = keyof typeof CAMERA_VIEWS;
 
 // Pointer travel in pixels above which a press is a rotation drag, not a click.
 export const DRAG_THRESHOLD = 4;
+
+// Half-size of the skull along each axis, in scene units.
+export const SKULL_HALF_EXTENT = { x: 0.74, y: 1.04, z: 0.99 };
+
+// Each section keeps the part of the skull below the plane along its axis.
+export const SECTION_AXES = {
+  axial: { axis: 'y', view: 'inside' },
+  coronal: { axis: 'z', view: 'front' },
+  sagittal: { axis: 'x', view: 'left' },
+} as const satisfies Record<string, { axis: keyof typeof SKULL_HALF_EXTENT; view: string }>;
+
+// Normalised axial plane height that removes the calvaria just above the orbits.
+export const CALVARIA_CUT_OFFSET = 0.3;
+
+// How far bones travel, as a multiple of their distance from the skull centre.
+export const EXPLODE_SCALE = 1;
