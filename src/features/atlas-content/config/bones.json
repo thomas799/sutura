@@ -1,0 +1,298 @@
+[
+  {
+    "id": "os_frontale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os frontale",
+      "en": "Frontal bone",
+      "ru": "Лобная кость",
+      "uk": "Лобова кістка"
+    },
+    "description": {
+      "ru": "Непарная кость, образующая лоб, верхние края глазниц и переднюю часть свода черепа. Внутри неё находится лобная пазуха.",
+      "uk": "Непарна кістка, що утворює лоб, верхні краї очних ямок і передню частину склепіння черепа. Усередині неї розташована лобова пазуха."
+    },
+    "neighbours": [
+      "os_parietale",
+      "os_sphenoidale",
+      "os_ethmoidale",
+      "os_nasale",
+      "maxilla",
+      "os_lacrimale",
+      "os_zygomaticum"
+    ],
+    "parts": [{ "meshId": "os_frontale" }]
+  },
+  {
+    "id": "os_parietale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os parietale",
+      "en": "Parietal bone",
+      "ru": "Теменная кость",
+      "uk": "Тім'яна кістка"
+    },
+    "description": {
+      "ru": "Парная четырёхугольная кость, образующая большую часть свода и боковых стенок черепа. Обе теменные кости соединяются по средней линии сагиттальным швом.",
+      "uk": "Парна чотирикутна кістка, що утворює більшу частину склепіння та бічних стінок черепа. Обидві тім'яні кістки з'єднуються по середній лінії сагітальним швом."
+    },
+    "neighbours": [
+      "os_frontale",
+      "os_parietale",
+      "os_occipitale",
+      "os_temporale",
+      "os_sphenoidale"
+    ],
+    "parts": [
+      { "meshId": "os_parietale_dextrum", "side": "right", "la": "Os parietale dextrum" },
+      { "meshId": "os_parietale_sinistrum", "side": "left", "la": "Os parietale sinistrum" }
+    ]
+  },
+  {
+    "id": "os_temporale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os temporale",
+      "en": "Temporal bone",
+      "ru": "Височная кость",
+      "uk": "Скронева кістка"
+    },
+    "description": {
+      "ru": "Парная кость боковой стенки и основания черепа. В её пирамиде расположены органы слуха и равновесия, а нижняя челюсть сочленяется с ней в височно-нижнечелюстном суставе.",
+      "uk": "Парна кістка бічної стінки та основи черепа. У її піраміді розташовані органи слуху й рівноваги, а нижня щелепа з'єднується з нею у скронево-нижньощелепному суглобі."
+    },
+    "neighbours": [
+      "os_parietale",
+      "os_occipitale",
+      "os_sphenoidale",
+      "os_zygomaticum",
+      "mandibula"
+    ],
+    "parts": [
+      { "meshId": "os_temporale_dextrum", "side": "right", "la": "Os temporale dextrum" },
+      { "meshId": "os_temporale_sinistrum", "side": "left", "la": "Os temporale sinistrum" }
+    ]
+  },
+  {
+    "id": "os_occipitale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os occipitale",
+      "en": "Occipital bone",
+      "ru": "Затылочная кость",
+      "uk": "Потилична кістка"
+    },
+    "description": {
+      "ru": "Непарная кость задней части и основания черепа. Через её большое затылочное отверстие полость черепа сообщается с позвоночным каналом.",
+      "uk": "Непарна кістка задньої частини та основи черепа. Через її великий потиличний отвір порожнина черепа сполучається з хребтовим каналом."
+    },
+    "neighbours": ["os_parietale", "os_temporale", "os_sphenoidale"],
+    "parts": [{ "meshId": "os_occipitale" }]
+  },
+  {
+    "id": "os_sphenoidale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os sphenoidale",
+      "en": "Sphenoid bone",
+      "ru": "Клиновидная кость",
+      "uk": "Клиноподібна кістка"
+    },
+    "description": {
+      "ru": "Непарная кость в центре основания черепа, по форме напоминающая бабочку. На её теле находится турецкое седло — ложе гипофиза.",
+      "uk": "Непарна кістка в центрі основи черепа, що формою нагадує метелика. На її тілі розташоване турецьке сідло — ложе гіпофіза."
+    },
+    "neighbours": [
+      "os_frontale",
+      "os_parietale",
+      "os_temporale",
+      "os_occipitale",
+      "os_ethmoidale",
+      "vomer",
+      "os_palatinum",
+      "os_zygomaticum"
+    ],
+    "parts": [{ "meshId": "os_sphenoidale" }]
+  },
+  {
+    "id": "os_ethmoidale",
+    "region": "neurocranium",
+    "names": {
+      "la": "Os ethmoidale",
+      "en": "Ethmoid bone",
+      "ru": "Решётчатая кость",
+      "uk": "Решітчаста кістка"
+    },
+    "description": {
+      "ru": "Лёгкая непарная кость между глазницами, образующая часть полости носа. Через отверстия её решётчатой пластинки проходят обонятельные нервы.",
+      "uk": "Легка непарна кістка між очними ямками, що утворює частину порожнини носа. Через отвори її решітчастої пластинки проходять нюхові нерви."
+    },
+    "neighbours": [
+      "os_frontale",
+      "os_sphenoidale",
+      "os_nasale",
+      "maxilla",
+      "os_lacrimale",
+      "os_palatinum",
+      "concha_nasalis_inferior",
+      "vomer"
+    ],
+    "parts": [{ "meshId": "os_ethmoidale" }]
+  },
+  {
+    "id": "maxilla",
+    "region": "viscerocranium",
+    "names": { "la": "Maxilla", "en": "Maxilla", "ru": "Верхняя челюсть", "uk": "Верхня щелепа" },
+    "description": {
+      "ru": "Парная кость, образующая центр лица, дно глазницы и большую часть твёрдого нёба. В ней находятся верхние зубы и самая крупная околоносовая пазуха — верхнечелюстная.",
+      "uk": "Парна кістка, що утворює центр обличчя, дно очної ямки та більшу частину твердого піднебіння. У ній розташовані верхні зуби й найбільша приносова пазуха — верхньощелепна."
+    },
+    "neighbours": [
+      "os_frontale",
+      "os_ethmoidale",
+      "os_nasale",
+      "os_zygomaticum",
+      "os_lacrimale",
+      "concha_nasalis_inferior",
+      "os_palatinum",
+      "vomer",
+      "maxilla"
+    ],
+    "parts": [
+      { "meshId": "maxilla_dextra", "side": "right", "la": "Maxilla dextra" },
+      { "meshId": "maxilla_sinistra", "side": "left", "la": "Maxilla sinistra" }
+    ]
+  },
+  {
+    "id": "mandibula",
+    "region": "viscerocranium",
+    "names": { "la": "Mandibula", "en": "Mandible", "ru": "Нижняя челюсть", "uk": "Нижня щелепа" },
+    "description": {
+      "ru": "Единственная подвижная кость черепа. Сочленяется с височными костями и несёт нижние зубы.",
+      "uk": "Єдина рухома кістка черепа. З'єднується зі скроневими кістками й несе нижні зуби."
+    },
+    "neighbours": ["os_temporale"],
+    "parts": [{ "meshId": "mandibula" }]
+  },
+  {
+    "id": "os_zygomaticum",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Os zygomaticum",
+      "en": "Zygomatic bone",
+      "ru": "Скуловая кость",
+      "uk": "Вилична кістка"
+    },
+    "description": {
+      "ru": "Парная кость, формирующая скулу и часть стенок глазницы. Вместе с отростком височной кости образует скуловую дугу.",
+      "uk": "Парна кістка, що формує вилицю та частину стінок очної ямки. Разом із відростком скроневої кістки утворює виличну дугу."
+    },
+    "neighbours": ["os_frontale", "os_sphenoidale", "os_temporale", "maxilla"],
+    "parts": [
+      { "meshId": "os_zygomaticum_dextrum", "side": "right", "la": "Os zygomaticum dextrum" },
+      { "meshId": "os_zygomaticum_sinistrum", "side": "left", "la": "Os zygomaticum sinistrum" }
+    ]
+  },
+  {
+    "id": "os_nasale",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Os nasale",
+      "en": "Nasal bone",
+      "ru": "Носовая кость",
+      "uk": "Носова кістка"
+    },
+    "description": {
+      "ru": "Парная маленькая продолговатая кость, образующая костную спинку носа.",
+      "uk": "Парна невелика видовжена кістка, що утворює кісткову спинку носа."
+    },
+    "neighbours": ["os_frontale", "os_ethmoidale", "os_nasale", "maxilla"],
+    "parts": [
+      { "meshId": "os_nasale_dextrum", "side": "right", "la": "Os nasale dextrum" },
+      { "meshId": "os_nasale_sinistrum", "side": "left", "la": "Os nasale sinistrum" }
+    ]
+  },
+  {
+    "id": "os_lacrimale",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Os lacrimale",
+      "en": "Lacrimal bone",
+      "ru": "Слёзная кость",
+      "uk": "Слізна кістка"
+    },
+    "description": {
+      "ru": "Парная самая маленькая кость лица, расположенная в медиальной стенке глазницы. Участвует в образовании канала, по которому слеза оттекает в полость носа.",
+      "uk": "Парна найменша кістка обличчя, розташована в медіальній стінці очної ямки. Бере участь в утворенні каналу, яким сльоза відтікає в порожнину носа."
+    },
+    "neighbours": ["os_frontale", "os_ethmoidale", "maxilla", "concha_nasalis_inferior"],
+    "parts": [
+      { "meshId": "os_lacrimale_dextrum", "side": "right", "la": "Os lacrimale dextrum" },
+      { "meshId": "os_lacrimale_sinistrum", "side": "left", "la": "Os lacrimale sinistrum" }
+    ]
+  },
+  {
+    "id": "os_palatinum",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Os palatinum",
+      "en": "Palatine bone",
+      "ru": "Нёбная кость",
+      "uk": "Піднебінна кістка"
+    },
+    "description": {
+      "ru": "Парная L-образная кость, образующая заднюю часть твёрдого нёба и участок стенки полости носа.",
+      "uk": "Парна L-подібна кістка, що утворює задню частину твердого піднебіння та ділянку стінки порожнини носа."
+    },
+    "neighbours": [
+      "maxilla",
+      "os_sphenoidale",
+      "os_ethmoidale",
+      "concha_nasalis_inferior",
+      "vomer",
+      "os_palatinum"
+    ],
+    "parts": [
+      { "meshId": "os_palatinum_dextrum", "side": "right", "la": "Os palatinum dextrum" },
+      { "meshId": "os_palatinum_sinistrum", "side": "left", "la": "Os palatinum sinistrum" }
+    ]
+  },
+  {
+    "id": "concha_nasalis_inferior",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Concha nasalis inferior",
+      "en": "Inferior nasal concha",
+      "ru": "Нижняя носовая раковина",
+      "uk": "Нижня носова раковина"
+    },
+    "description": {
+      "ru": "Парная тонкая изогнутая пластинка на боковой стенке полости носа. В отличие от верхней и средней раковин, это самостоятельная кость.",
+      "uk": "Парна тонка вигнута пластинка на бічній стінці порожнини носа. На відміну від верхньої та середньої раковин, це самостійна кістка."
+    },
+    "neighbours": ["maxilla", "os_lacrimale", "os_ethmoidale", "os_palatinum"],
+    "parts": [
+      {
+        "meshId": "concha_nasalis_inferior_dextra",
+        "side": "right",
+        "la": "Concha nasalis inferior dextra"
+      },
+      {
+        "meshId": "concha_nasalis_inferior_sinistra",
+        "side": "left",
+        "la": "Concha nasalis inferior sinistra"
+      }
+    ]
+  },
+  {
+    "id": "vomer",
+    "region": "viscerocranium",
+    "names": { "la": "Vomer", "en": "Vomer", "ru": "Сошник", "uk": "Леміш" },
+    "description": {
+      "ru": "Непарная тонкая пластинка, образующая заднюю и нижнюю часть костной перегородки носа.",
+      "uk": "Непарна тонка пластинка, що утворює задню та нижню частину кісткової перегородки носа."
+    },
+    "neighbours": ["os_sphenoidale", "os_ethmoidale", "os_palatinum", "maxilla"],
+    "parts": [{ "meshId": "vomer" }]
+  }
+]

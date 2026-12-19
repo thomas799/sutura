@@ -1,0 +1,61 @@
+import type { SecondLanguage } from '../types';
+
+const RU = {
+  bones: 'Кости',
+  close: 'Закрыть',
+  colorNatural: 'Натуральный цвет',
+  colorStudy: 'Учебная раскраска',
+  focus: 'Показать на модели',
+  hide: 'Скрыть',
+  isolate: 'Изолировать',
+  labels: 'Подписи',
+  neighbours: 'Граничит с',
+  neurocranium: 'Мозговой отдел',
+  noResults: 'Ничего не найдено',
+  search: 'Поиск: латынь, русский, English',
+  show: 'Показать',
+  showAll: 'Показать всё',
+  sutureBones: 'Соединяет',
+  sutures: 'Швы',
+  view: 'Вид',
+  viewBack: 'Сзади',
+  viewBottom: 'Снизу',
+  viewFront: 'Спереди',
+  viewLeft: 'Слева',
+  viewReset: 'Сбросить вид',
+  viewRight: 'Справа',
+  viewTop: 'Сверху',
+  viscerocranium: 'Лицевой отдел',
+};
+
+const UK: typeof RU = {
+  bones: 'Кістки',
+  close: 'Закрити',
+  colorNatural: 'Натуральний колір',
+  colorStudy: 'Навчальне розфарбування',
+  focus: 'Показати на моделі',
+  hide: 'Сховати',
+  isolate: 'Ізолювати',
+  labels: 'Підписи',
+  neighbours: 'Межує з',
+  neurocranium: 'Мозковий відділ',
+  noResults: 'Нічого не знайдено',
+  search: 'Пошук: латина, українська, English',
+  show: 'Показати',
+  showAll: 'Показати все',
+  sutureBones: "З'єднує",
+  sutures: 'Шви',
+  view: 'Вигляд',
+  viewBack: 'Ззаду',
+  viewBottom: 'Знизу',
+  viewFront: 'Спереду',
+  viewLeft: 'Зліва',
+  viewReset: 'Скинути вигляд',
+  viewRight: 'Справа',
+  viewTop: 'Згори',
+  viscerocranium: 'Лицевий відділ',
+};
+
+export const UI_TEXT: Record<SecondLanguage, typeof RU> = { ru: RU, uk: UK };
+
+export type UiTextKey = keyof typeof RU;
