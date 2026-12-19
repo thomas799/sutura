@@ -1,6 +1,6 @@
 export type ColorMode = 'natural' | 'study';
 
-export type Layer = 'labels' | 'sutures';
+export type Layer = 'labels' | 'landmarks' | 'sutures';
 
 export type SecondLanguage = 'ru' | 'uk';
 

@@ -7,6 +7,8 @@ import { dirname } from 'node:path';
 
 import {
   BONE_MESHES,
+  LANDMARK_BONES,
+  LANDMARK_CONTACT_DISTANCE,
   OUTPUT_FILE,
   SIMPLIFY_ERROR,
   SIMPLIFY_RATIO,
@@ -16,6 +18,7 @@ import {
 } from './config.ts';
 import { loadSourceStl } from './download.ts';
 import { getBoundsCenter, toSceneSpace } from './geometry.ts';
+import { findJunctionPoint } from './landmarks.ts';
 import { parseBinaryStl } from './stl.ts';
 import { extractSutureBand, readGeometry } from './sutures.ts';
 
@@ -82,6 +85,27 @@ const buildSutures = async (document: Document) => {
   await document.transform(weld());
 };
 
+const buildLandmarks = (document: Document) => {
+  const positionsByName = new Map(
+    document
+      .getRoot()
+      .listMeshes()
+      .map((mesh) => [
+        mesh.getName(),
+        mesh.listPrimitives()[0].getAttribute('POSITION')!.getArray() as Float32Array,
+      ]),
+  );
+
+  for (const [pointId, boneIds] of Object.entries(LANDMARK_BONES)) {
+    const point = findJunctionPoint(
+      boneIds.map((boneId) => positionsByName.get(boneId)!),
+      LANDMARK_CONTACT_DISTANCE * MM_TO_SCENE,
+    );
+    if (!point) throw new Error(`No junction found for ${pointId}`);
+    document.getRoot().listScenes()[0].addChild(document.createNode(pointId).setTranslation(point));
+  }
+};
+
 const main = async () => {
   await MeshoptEncoder.ready;
   await MeshoptSimplifier.ready;
@@ -92,6 +116,7 @@ const main = async () => {
 
   await buildBones(document);
   await buildSutures(document);
+  buildLandmarks(document);
 
   document.createExtension(EXTMeshoptCompression).setRequired(true);
   await document.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));

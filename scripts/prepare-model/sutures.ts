@@ -22,7 +22,11 @@ const buildGrid = (positions: Float32Array) => {
   return grid;
 };
 
-const findNearVertices = (source: Float32Array, target: Float32Array, maxDistance: number) => {
+export const findNearVertices = (
+  source: Float32Array,
+  target: Float32Array,
+  maxDistance: number,
+) => {
   const grid = buildGrid(target);
   const near = new Uint8Array(source.length / 3);
 

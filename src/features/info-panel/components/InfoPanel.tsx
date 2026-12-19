@@ -6,7 +6,14 @@ import {
 } from '@/features/atlas-content';
 import { useAtlasStore, useUiText } from '@/shared';
 
-import { getBoneNeighbourIds, getBoneSutureIds, getSutureBoneIds } from '../utils';
+import {
+  getBoneLandmarkIds,
+  getBoneNeighbourIds,
+  getBoneSutureIds,
+  getLandmarkBoneIds,
+  getLandmarkSutureIds,
+  getSutureBoneIds,
+} from '../utils';
 import { EntityActions } from './EntityActions';
 import { LinkList } from './LinkList';
 import { SourceList } from './SourceList';
@@ -47,13 +54,21 @@ export const InfoPanel = () => {
       <p className="text-sm leading-relaxed text-slate-200">
         {getEntityDescription(entity, secondLanguage)}
       </p>
-      {entity.kind === 'bone' ? (
+      {entity.kind === 'bone' && (
         <>
           <LinkList ids={getBoneNeighbourIds(entity)} title={text.neighbours} />
           <LinkList ids={getBoneSutureIds(entity)} title={text.sutures} />
+          <LinkList ids={getBoneLandmarkIds(entity)} title={text.landmarks} />
         </>
-      ) : (
+      )}
+      {entity.kind === 'suture' && (
         <LinkList ids={getSutureBoneIds(entity)} title={text.sutureBones} />
+      )}
+      {entity.kind === 'landmark' && (
+        <>
+          <LinkList ids={getLandmarkBoneIds(entity)} title={text.landmarkBones} />
+          <LinkList ids={getLandmarkSutureIds(entity)} title={text.sutures} />
+        </>
       )}
       <EntityActions id={entity.id} />
       <SourceList entity={entity} />

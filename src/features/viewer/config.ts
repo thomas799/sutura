@@ -57,3 +57,9 @@ export const CALVARIA_CUT_OFFSET = 0.3;
 
 // How far bones travel, as a multiple of their distance from the skull centre.
 export const EXPLODE_SCALE = 1;
+
+export const LANDMARK_COLOR = '#22d3ee';
+export const LANDMARK_RADIUS = 0.035;
+
+// Smallest box edge the camera zooms to when focusing an entity, in scene units.
+export const FOCUS_MIN_SIZE = 0.6;

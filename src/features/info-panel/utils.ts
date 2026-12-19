@@ -1,6 +1,9 @@
 import {
   type BoneEntity,
+  getBone,
   getSuturesOfBone,
+  LANDMARK_ENTITIES,
+  type LandmarkEntity,
   resolveBoneMeshId,
   type SutureEntity,
 } from '@/features/atlas-content';
@@ -22,3 +25,19 @@ export const getBoneSutureIds = ({ bone }: BoneEntity) =>
 
 export const getSutureBoneIds = ({ suture }: SutureEntity) =>
   suture.bones.map((boneId) => resolveBoneMeshId(boneId, 'right')).filter(isDefined);
+
+export const getBoneLandmarkIds = ({ bone, side }: BoneEntity) =>
+  LANDMARK_ENTITIES.filter(
+    (entity) =>
+      entity.landmark.bones.includes(bone.id) && (!side || !entity.side || entity.side === side),
+  ).map((entity) => entity.id);
+
+// A midline landmark touches both halves of a paired bone, a lateral one only its own side.
+export const getLandmarkBoneIds = ({ landmark, side }: LandmarkEntity) =>
+  landmark.bones.flatMap((boneId) =>
+    side
+      ? [resolveBoneMeshId(boneId, side)].filter(isDefined)
+      : (getBone(boneId)?.parts.map((part) => part.meshId) ?? []),
+  );
+
+export const getLandmarkSutureIds = ({ landmark }: LandmarkEntity) => landmark.sutures;

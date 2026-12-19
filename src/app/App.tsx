@@ -1,4 +1,5 @@
 import { DissectionPanel } from '@/features/dissection-panel';
+import { HelpOverlay } from '@/features/help';
 import { InfoPanel } from '@/features/info-panel';
 import { StructurePanel } from '@/features/structure-panel';
 import { Toolbar } from '@/features/toolbar';
@@ -17,6 +18,7 @@ export const App = () => {
         <main className="relative min-w-0 flex-1">
           <AtlasCanvas />
           <DissectionPanel />
+          <HelpOverlay />
         </main>
         <InfoPanel />
       </div>

@@ -12,7 +12,8 @@
       "uk": "Поперечний шов між лобовою та тім'яними кістками, що йде від скроні до скроні через склепіння черепа."
     },
     "bones": ["os_frontale", "os_parietale"],
-    "color": "#e4572e"
+    "color": "#e4572e",
+    "region": "neurocranium"
   },
   {
     "id": "sutura_sagittalis",
@@ -27,7 +28,8 @@
       "uk": "Поздовжній шов по середній лінії склепіння черепа між двома тім'яними кістками. Його передній кінець — брегма, задній — лямбда."
     },
     "bones": ["os_parietale"],
-    "color": "#2e86de"
+    "color": "#2e86de",
+    "region": "neurocranium"
   },
   {
     "id": "sutura_lambdoidea",
@@ -42,7 +44,8 @@
       "uk": "Шов між тім'яними та потиличною кістками. Названий так, бо формою нагадує грецьку літеру λ."
     },
     "bones": ["os_parietale", "os_occipitale"],
-    "color": "#27ae60"
+    "color": "#27ae60",
+    "region": "neurocranium"
   },
   {
     "id": "sutura_squamosa",
@@ -57,6 +60,231 @@
       "uk": "Дугоподібний шов на бічній стороні черепа: край луски скроневої кістки накладається на тім'яну кістку, як черепиця."
     },
     "bones": ["os_temporale", "os_parietale"],
-    "color": "#9b59b6"
+    "color": "#9b59b6",
+    "region": "neurocranium"
+  },
+  {
+    "id": "sutura_sphenofrontalis",
+    "region": "neurocranium",
+    "names": {
+      "la": "Sutura sphenofrontalis",
+      "en": "Sphenofrontal suture",
+      "ru": "Клиновидно-лобный шов",
+      "uk": "Клиноподібно-лобовий шов"
+    },
+    "description": {
+      "ru": "Соединяет крылья клиновидной кости с лобной костью; хорошо виден в передней черепной ямке и в глазнице.",
+      "uk": "З'єднує крила клиноподібної кістки з лобовою кісткою; добре помітний у передній черепній ямці та в очній ямці."
+    },
+    "bones": ["os_sphenoidale", "os_frontale"],
+    "color": "#f59e0b"
+  },
+  {
+    "id": "sutura_sphenoparietalis",
+    "region": "neurocranium",
+    "names": {
+      "la": "Sutura sphenoparietalis",
+      "en": "Sphenoparietal suture",
+      "ru": "Клиновидно-теменной шов",
+      "uk": "Клиноподібно-тім'яний шов"
+    },
+    "description": {
+      "ru": "Короткий шов между большим крылом клиновидной кости и теменной костью — центральная часть птериона.",
+      "uk": "Короткий шов між великим крилом клиноподібної кістки та тім'яною кісткою — центральна частина птеріона."
+    },
+    "bones": ["os_sphenoidale", "os_parietale"],
+    "color": "#14b8a6"
+  },
+  {
+    "id": "sutura_sphenosquamosa",
+    "region": "neurocranium",
+    "names": {
+      "la": "Sutura sphenosquamosa",
+      "en": "Sphenosquamous suture",
+      "ru": "Клиновидно-чешуйчатый шов",
+      "uk": "Клиноподібно-лускатий шов"
+    },
+    "description": {
+      "ru": "Шов между большим крылом клиновидной кости и чешуёй височной кости на боковой стенке черепа.",
+      "uk": "Шов між великим крилом клиноподібної кістки та лускою скроневої кістки на бічній стінці черепа."
+    },
+    "bones": ["os_sphenoidale", "os_temporale"],
+    "color": "#ec4899"
+  },
+  {
+    "id": "sutura_sphenozygomatica",
+    "region": "neurocranium",
+    "names": {
+      "la": "Sutura sphenozygomatica",
+      "en": "Sphenozygomatic suture",
+      "ru": "Клиновидно-скуловой шов",
+      "uk": "Клиноподібно-виличний шов"
+    },
+    "description": {
+      "ru": "Шов между большим крылом клиновидной кости и скуловой костью в боковой стенке глазницы.",
+      "uk": "Шов між великим крилом клиноподібної кістки та виличною кісткою в бічній стінці очної ямки."
+    },
+    "bones": ["os_sphenoidale", "os_zygomaticum"],
+    "color": "#84cc16"
+  },
+  {
+    "id": "sutura_occipitomastoidea",
+    "region": "neurocranium",
+    "names": {
+      "la": "Sutura occipitomastoidea",
+      "en": "Occipitomastoid suture",
+      "ru": "Затылочно-сосцевидный шов",
+      "uk": "Потилично-соскоподібний шов"
+    },
+    "description": {
+      "ru": "Продолжение ламбдовидного шва книзу: соединяет затылочную кость с сосцевидной частью височной кости.",
+      "uk": "Продовження ламбдоподібного шва донизу: з'єднує потиличну кістку із соскоподібною частиною скроневої кістки."
+    },
+    "bones": ["os_occipitale", "os_temporale"],
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "sutura_frontonasalis",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura frontonasalis",
+      "en": "Frontonasal suture",
+      "ru": "Лобно-носовой шов",
+      "uk": "Лобово-носовий шов"
+    },
+    "description": {
+      "ru": "Шов между лобной и носовыми костями у корня носа; его середина — точка назион.",
+      "uk": "Шов між лобовою та носовими кістками біля кореня носа; його середина — точка назіон."
+    },
+    "bones": ["os_frontale", "os_nasale"],
+    "color": "#f97316"
+  },
+  {
+    "id": "sutura_internasalis",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura internasalis",
+      "en": "Internasal suture",
+      "ru": "Межносовой шов",
+      "uk": "Міжносовий шов"
+    },
+    "description": {
+      "ru": "Срединный шов между правой и левой носовыми костями на спинке носа.",
+      "uk": "Серединний шов між правою та лівою носовими кістками на спинці носа."
+    },
+    "bones": ["os_nasale"],
+    "color": "#a855f7"
+  },
+  {
+    "id": "sutura_frontomaxillaris",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura frontomaxillaris",
+      "en": "Frontomaxillary suture",
+      "ru": "Лобно-верхнечелюстной шов",
+      "uk": "Лобово-верхньощелепний шов"
+    },
+    "description": {
+      "ru": "Соединяет лобный отросток верхней челюсти с лобной костью у медиального края глазницы.",
+      "uk": "З'єднує лобовий відросток верхньої щелепи з лобовою кісткою біля медіального краю очної ямки."
+    },
+    "bones": ["os_frontale", "maxilla"],
+    "color": "#22c55e"
+  },
+  {
+    "id": "sutura_frontozygomatica",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura frontozygomatica",
+      "en": "Frontozygomatic suture",
+      "ru": "Лобно-скуловой шов",
+      "uk": "Лобово-виличний шов"
+    },
+    "description": {
+      "ru": "Шов на латеральном крае глазницы между скуловым отростком лобной кости и скуловой костью.",
+      "uk": "Шов на латеральному краї очної ямки між виличним відростком лобової кістки та виличною кісткою."
+    },
+    "bones": ["os_frontale", "os_zygomaticum"],
+    "color": "#eab308"
+  },
+  {
+    "id": "sutura_temporozygomatica",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura temporozygomatica",
+      "en": "Temporozygomatic suture",
+      "ru": "Височно-скуловой шов",
+      "uk": "Скронево-виличний шов"
+    },
+    "description": {
+      "ru": "Косой шов в середине скуловой дуги, где скуловой отросток височной кости встречается со скуловой костью.",
+      "uk": "Косий шов посередині виличної дуги, де виличний відросток скроневої кістки зустрічається з виличною кісткою."
+    },
+    "bones": ["os_temporale", "os_zygomaticum"],
+    "color": "#06b6d4"
+  },
+  {
+    "id": "sutura_zygomaticomaxillaris",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura zygomaticomaxillaris",
+      "en": "Zygomaticomaxillary suture",
+      "ru": "Скуло-верхнечелюстной шов",
+      "uk": "Вилично-верхньощелепний шов"
+    },
+    "description": {
+      "ru": "Шов между скуловой костью и верхней челюстью на нижнем крае глазницы и передней поверхности лица.",
+      "uk": "Шов між виличною кісткою та верхньою щелепою на нижньому краї очної ямки та передній поверхні обличчя."
+    },
+    "bones": ["os_zygomaticum", "maxilla"],
+    "color": "#d946ef"
+  },
+  {
+    "id": "sutura_intermaxillaris",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura intermaxillaris",
+      "en": "Intermaxillary suture",
+      "ru": "Межчелюстной шов",
+      "uk": "Міжщелепний шов"
+    },
+    "description": {
+      "ru": "Срединный шов между правой и левой верхними челюстями; продолжается на твёрдое нёбо.",
+      "uk": "Серединний шов між правою та лівою верхніми щелепами; продовжується на тверде піднебіння."
+    },
+    "bones": ["maxilla"],
+    "color": "#3b82f6"
+  },
+  {
+    "id": "sutura_palatina_mediana",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura palatina mediana",
+      "en": "Median palatine suture",
+      "ru": "Срединный нёбный шов",
+      "uk": "Серединний піднебінний шов"
+    },
+    "description": {
+      "ru": "Шов по средней линии твёрдого нёба между горизонтальными пластинками нёбных костей.",
+      "uk": "Шов по середній лінії твердого піднебіння між горизонтальними пластинками піднебінних кісток."
+    },
+    "bones": ["os_palatinum"],
+    "color": "#10b981"
+  },
+  {
+    "id": "sutura_palatina_transversa",
+    "region": "viscerocranium",
+    "names": {
+      "la": "Sutura palatina transversa",
+      "en": "Transverse palatine suture",
+      "ru": "Поперечный нёбный шов",
+      "uk": "Поперечний піднебінний шов"
+    },
+    "description": {
+      "ru": "Поперечный шов твёрдого нёба между нёбными отростками верхних челюстей и нёбными костями.",
+      "uk": "Поперечний шов твердого піднебіння між піднебінними відростками верхніх щелеп і піднебінними кістками."
+    },
+    "bones": ["maxilla", "os_palatinum"],
+    "color": "#f43f5e"
   }
 ]

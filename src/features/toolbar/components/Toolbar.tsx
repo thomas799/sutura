@@ -1,3 +1,4 @@
+import { HelpButton } from '@/features/help';
 import { setCameraView } from '@/features/viewer';
 import { useAtlasStore, useUiText } from '@/shared';
 
@@ -20,6 +21,7 @@ export const Toolbar = () => {
   const handleReset = () => setCameraView('front');
   const handleToggleSutures = () => toggleLayer('sutures');
   const handleToggleLabels = () => toggleLayer('labels');
+  const handleToggleLandmarks = () => toggleLayer('landmarks');
   const handleToggleColor = () => setColorMode(colorMode === 'study' ? 'natural' : 'study');
   const handleRu = () => setSecondLanguage('ru');
   const handleUk = () => setSecondLanguage('uk');
@@ -30,21 +32,39 @@ export const Toolbar = () => {
       {VIEW_BUTTONS.map(({ labelKey, view }) => (
         <ViewButton key={view} label={text[labelKey]} view={view} />
       ))}
-      <button className={BUTTON_CLASS} onClick={handleReset} type="button">
+      <button className={BUTTON_CLASS} onClick={handleReset} title={text.hintReset} type="button">
         {text.viewReset}
       </button>
       <Divider />
-      <ToggleButton isActive={layers.sutures} label={text.sutures} onClick={handleToggleSutures} />
-      <ToggleButton isActive={layers.labels} label={text.labels} onClick={handleToggleLabels} />
       <ToggleButton
+        hint={text.hintSutures}
+        isActive={layers.sutures}
+        label={text.sutures}
+        onClick={handleToggleSutures}
+      />
+      <ToggleButton
+        hint={text.hintLandmarks}
+        isActive={layers.landmarks}
+        label={text.landmarksShort}
+        onClick={handleToggleLandmarks}
+      />
+      <ToggleButton
+        hint={text.hintLabels}
+        isActive={layers.labels}
+        label={text.labels}
+        onClick={handleToggleLabels}
+      />
+      <ToggleButton
+        hint={text.hintColor}
         isActive={colorMode === 'study'}
         label={text.colorStudy}
         onClick={handleToggleColor}
       />
-      <button className={BUTTON_CLASS} onClick={showAll} type="button">
+      <button className={BUTTON_CLASS} onClick={showAll} title={text.hintShowAll} type="button">
         {text.showAll}
       </button>
       <div className="ml-auto flex items-center gap-1">
+        <HelpButton />
         <ToggleButton isActive={secondLanguage === 'ru'} label="RU" onClick={handleRu} />
         <ToggleButton isActive={secondLanguage === 'uk'} label="UA" onClick={handleUk} />
       </div>

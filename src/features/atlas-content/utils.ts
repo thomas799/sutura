@@ -1,13 +1,17 @@
 import type { SecondLanguage } from '@/shared';
 
 import bonesJson from './config/bones.json';
-import { SIDE_LABELS } from './config/sideLabels';
+import landmarksJson from './config/landmarks.json';
+import { SIDE_ADVERBS, SIDE_LABELS } from './config/sideLabels';
 import suturesJson from './config/sutures.json';
 import {
   type AtlasEntity,
   type Bone,
   type BoneEntity,
   boneSchema,
+  type Landmark,
+  type LandmarkEntity,
+  landmarkSchema,
   type Side,
   type Suture,
   type SutureEntity,
@@ -16,6 +20,7 @@ import {
 
 export const BONES: Bone[] = boneSchema.array().parse(bonesJson);
 export const SUTURES: Suture[] = sutureSchema.array().parse(suturesJson);
+export const LANDMARKS: Landmark[] = landmarkSchema.array().parse(landmarksJson);
 
 export const BONE_ENTITIES: BoneEntity[] = BONES.flatMap((bone) =>
   bone.parts.map((part) => ({
@@ -34,8 +39,18 @@ export const SUTURE_ENTITIES: SutureEntity[] = SUTURES.map((suture) => ({
   suture,
 }));
 
+export const LANDMARK_ENTITIES: LandmarkEntity[] = LANDMARKS.flatMap((landmark) =>
+  landmark.points.map((point) => ({
+    id: point.pointId,
+    kind: 'landmark' as const,
+    landmark,
+    latin: point.la ?? landmark.names.la,
+    side: point.side,
+  })),
+);
+
 const ENTITY_BY_ID = new Map<string, AtlasEntity>(
-  [...BONE_ENTITIES, ...SUTURE_ENTITIES].map((entity) => [entity.id, entity]),
+  [...BONE_ENTITIES, ...SUTURE_ENTITIES, ...LANDMARK_ENTITIES].map((entity) => [entity.id, entity]),
 );
 
 export const getEntity = (id: string) => ENTITY_BY_ID.get(id);
@@ -51,14 +66,23 @@ export const resolveBoneMeshId = (boneId: string, preferredSide?: Side) => {
   return (parts.find((part) => part.side === preferredSide) ?? parts[0])?.meshId;
 };
 
-export const getEntityNames = (entity: AtlasEntity) =>
-  entity.kind === 'bone' ? entity.bone.names : entity.suture.names;
+const getEntityContent = (entity: AtlasEntity) => {
+  switch (entity.kind) {
+    case 'bone':
+      return entity.bone;
+    case 'landmark':
+      return entity.landmark;
+    case 'suture':
+      return entity.suture;
+  }
+};
 
-export const getEntityReferences = (entity: AtlasEntity) =>
-  entity.kind === 'bone' ? entity.bone.references : entity.suture.references;
+export const getEntityNames = (entity: AtlasEntity) => getEntityContent(entity).names;
+
+export const getEntityReferences = (entity: AtlasEntity) => getEntityContent(entity).references;
 
 export const getEntityDescription = (entity: AtlasEntity, language: SecondLanguage) =>
-  (entity.kind === 'bone' ? entity.bone.description : entity.suture.description)[language];
+  getEntityContent(entity).description[language];
 
 const normalize = (text: string) => text.toLocaleLowerCase().replace(/ё/g, 'е').trim();
 
@@ -75,7 +99,8 @@ export const searchEntities = (query: string): AtlasEntity[] => {
 
 export const getEntityTitle = (entity: AtlasEntity, language: 'en' | SecondLanguage) => {
   const name = getEntityNames(entity)[language];
-  return entity.kind === 'bone' && entity.side
-    ? `${name}, ${SIDE_LABELS[language][entity.side]}`
-    : name;
+  if (entity.kind === 'suture' || !entity.side) return name;
+
+  const sideLabels = entity.kind === 'bone' ? SIDE_LABELS : SIDE_ADVERBS;
+  return `${name}, ${sideLabels[language][entity.side]}`;
 };

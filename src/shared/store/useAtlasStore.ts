@@ -37,7 +37,7 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
   hoveredId: null,
   isolate: (id) => set({ isolatedId: id, selectedId: id }),
   isolatedId: null,
-  layers: { labels: false, sutures: true },
+  layers: { labels: false, landmarks: true, sutures: true },
   secondLanguage: 'ru',
   select: (id) => set({ selectedId: id }),
   selectedId: null,

@@ -5,9 +5,10 @@ SPA на React + Vite + TypeScript. 3D-сцена — three.js через @react
 ## Как устроены данные
 
 - `public/models/skull.glb` — сгенерированный файл, его собирает `npm run prepare-model` (`scripts/prepare-model/`). Скрипт скачивает STL костей из BodyParts3D в `.cache/`, переводит в систему координат сцены (Y вверх, лицо смотрит в +Z, единица — 10 см), упрощает, вычисляет полосы швов и сжимает meshopt. Нормали в файл не пишутся, их пересчитывает клиент.
-- Каждый узел GLB назван стабильным id: `meshId` части кости (`os_parietale_dextrum`) или id шва (`sutura_coronalis`). Эти же id используются в `src/features/atlas-content/config/*.json` и в сторе.
+- Каждый узел GLB назван стабильным id: `meshId` части кости (`os_parietale_dextrum`), id шва (`sutura_coronalis`) или `pointId` краниометрической точки (`landmark_bregma`). Эти же id используются в `src/features/atlas-content/config/*.json` и в сторе.
 - Шов — отдельный меш: треугольники обеих костей, лежащие ближе `SUTURE_CONTACT_DISTANCE` к соседней кости, чуть сдвинутые наружу по нормали. Какие пары костей образуют шов, задаёт `SUTURE_BONE_PAIRS`.
-- Контент: `bones.json` — анатомические кости (названия la/en/ru/uk, описание ru/uk, соседи, части по сторонам, необязательные `references`), `sutures.json` — швы. Сущность атласа — часть кости (меш) или шов. Ссылки на Википедию, Radiopaedia и TeachMeAnatomy в карточке строятся из названий (`info-panel/config.ts`); в `references` вручную добавляется литература вроде учебника.
+- Точка — пустой узел GLB без геометрии. Скрипт ставит его в среднее самых внешних вершин, где все кости из `LANDMARK_BONES` сходятся ближе `LANDMARK_CONTACT_DISTANCE`. Клиент рисует на этом месте сферу и прячет её при разборке и в отрезанной части.
+- Контент: `bones.json` — анатомические кости (названия la/en/ru/uk, описание ru/uk, соседи, части по сторонам, необязательные `references`), `sutures.json` — швы, `landmarks.json` — точки (парные разбиты на `points` по сторонам, как части костей). Сущность атласа — часть кости, шов или точка. Ссылки на Википедию, Radiopaedia и TeachMeAnatomy в карточке строятся из названий (`info-panel/config.ts`); в `references` вручную добавляется литература вроде учебника.
 
 ## Структура `src/`
 
@@ -16,6 +17,7 @@ SPA на React + Vite + TypeScript. 3D-сцена — three.js через @react
 - `features/atlas-content` — контент и функции поиска по нему.
 - `features/viewer` — 3D-сцена. Код вне канваса управляет камерой через `setCameraView` и `focusEntity` (они используют `sceneRegistry`).
 - `features/structure-panel`, `features/info-panel`, `features/toolbar`, `features/dissection-panel` — панели интерфейса.
+- `features/help` — подсказка первого запуска; факт закрытия хранится в `localStorage`.
 
 ## Сечения и разборка
 
