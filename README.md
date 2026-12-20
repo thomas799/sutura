@@ -11,6 +11,12 @@ npm install
 npm run dev
 ```
 
+## Публикация
+
+Сайт публикуется на GitHub Pages автоматически при каждом пуше в `main`: https://thomas799.github.io/sutura/
+
+Для Cloudflare есть `npm run deploy`: собирает проект и выкладывает его в Cloudflare Workers через wrangler. При первом запуске wrangler откроет браузер для входа в аккаунт Cloudflare.
+
 ## Управление
 
 - Левая кнопка мыши — вращение, колесо — зум, правая кнопка — сдвиг.
