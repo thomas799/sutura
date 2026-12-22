@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+import { DETAIL_LEVELS } from '@/shared';
+
+// The simplest level at which the structure appears. Bones have none: without any of them the skull
+// would have a hole.
+const levelSchema = z.enum(DETAIL_LEVELS);
 const regionSchema = z.enum(['neurocranium', 'viscerocranium']);
 const namesSchema = z.object({ en: z.string(), la: z.string(), ru: z.string(), uk: z.string() });
 const descriptionSchema = z.object({ ru: z.string(), uk: z.string() });
@@ -32,6 +37,7 @@ export const sutureSchema = z.object({
   color: z.string(),
   description: descriptionSchema,
   id: z.string(),
+  level: levelSchema,
   names: namesSchema,
   references: referencesSchema,
   region: regionSchema,
@@ -41,6 +47,7 @@ export const landmarkSchema = z.object({
   bones: z.array(z.string()),
   description: descriptionSchema,
   id: z.string(),
+  level: levelSchema,
   names: namesSchema,
   points: z.array(
     z.object({
@@ -57,6 +64,7 @@ export const foramenSchema = z.object({
   bones: z.array(z.string()),
   description: descriptionSchema,
   id: z.string(),
+  level: levelSchema,
   names: namesSchema,
   references: referencesSchema,
   region: z.enum(['base', 'face']),
@@ -69,6 +77,7 @@ export const nerveSchema = z.object({
   fibers: z.enum(['mixed', 'motor', 'sensory']),
   foramina: z.array(z.string()),
   id: z.string(),
+  level: levelSchema,
   names: namesSchema,
   number: z.string(),
   // Set on the branches of a nerve that have cards of their own.
@@ -84,6 +93,7 @@ export const muscleSchema = z.object({
   group: z.enum(['facial', 'masticatory']),
   id: z.string(),
   insertion: descriptionSchema,
+  level: levelSchema,
   names: namesSchema,
   nerve: z.string(),
   origin: descriptionSchema,
@@ -96,6 +106,7 @@ export const vesselSchema = z.object({
   foramina: z.array(z.string()),
   group: z.enum(['artery', 'sinus', 'vein']),
   id: z.string(),
+  level: levelSchema,
   names: namesSchema,
   references: referencesSchema,
   view: viewSchema,

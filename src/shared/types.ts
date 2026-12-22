@@ -1,4 +1,8 @@
+import type { DETAIL_LEVELS } from './config/detailLevels';
+
 export type ColorMode = 'natural' | 'study';
+
+export type DetailLevel = (typeof DETAIL_LEVELS)[number];
 
 export type Layer =
   'foramina' | 'labels' | 'landmarks' | 'muscles' | 'nerves' | 'sutures' | 'vessels';

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { useDetailLevelStore } from '@/shared';
+
 import type { Answer, LearningScreen, Question, RoundSettings } from '../types';
 
 import { buildRound } from '../utils/questions';
@@ -65,7 +67,12 @@ export const useLearningStore = create<LearningActions & LearningState>()((set, 
   settings: { mode: 'name', topic: 'skull' },
   start: (onlyIds) => {
     const { answer, settings } = get();
-    const questions = buildRound(settings, useProgressStore.getState().levels, onlyIds);
+    const questions = buildRound(
+      settings,
+      useDetailLevelStore.getState().detailLevel,
+      useProgressStore.getState().levels,
+      onlyIds,
+    );
     prepareScene(settings.topic);
     set({ answered: null, index: 0, mistakeIds: [], questions, screen: 'question' });
     showQuestion(questions[0], settings.mode, answer);

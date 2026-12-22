@@ -1,5 +1,11 @@
-import { getEntity, getEntityPlacement } from '@/features/atlas-content';
-import { type Topic, useAtlasStore, useDissectionStore } from '@/shared';
+import { getEntity, getEntityPlacement, isEntityAvailable } from '@/features/atlas-content';
+import {
+  type DetailLevel,
+  type Topic,
+  useAtlasStore,
+  useDetailLevelStore,
+  useDissectionStore,
+} from '@/shared';
 
 import { focusEntity } from './camera';
 
@@ -7,6 +13,21 @@ import { focusEntity } from './camera';
 export const openTopic = (topic: Topic) => {
   useDissectionStore.getState().setExplode(0);
   useAtlasStore.getState().setTopic(topic);
+};
+
+// Whatever the new level leaves out must not stay selected or isolated.
+export const changeDetailLevel = (detailLevel: DetailLevel) => {
+  const keepAvailable = (id: null | string) => {
+    const entity = id ? getEntity(id) : undefined;
+    return entity && isEntityAvailable(entity, detailLevel) ? entity.id : null;
+  };
+
+  useAtlasStore.setState(({ isolatedId, selectedId }) => ({
+    hoveredId: null,
+    isolatedId: keepAvailable(isolatedId),
+    selectedId: keepAvailable(selectedId),
+  }));
+  useDetailLevelStore.getState().setDetailLevel(detailLevel);
 };
 
 // Selects a structure from anywhere in the interface and makes sure it is actually on screen.

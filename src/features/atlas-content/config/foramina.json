@@ -1,6 +1,7 @@
 [
   {
     "id": "lamina_cribrosa",
+    "level": "basic",
     "names": {
       "la": "Lamina cribrosa",
       "en": "Cribriform plate",
@@ -17,6 +18,7 @@
   },
   {
     "id": "canalis_opticus",
+    "level": "basic",
     "names": {
       "la": "Canalis opticus",
       "en": "Optic canal",
@@ -33,6 +35,7 @@
   },
   {
     "id": "fissura_orbitalis_superior",
+    "level": "basic",
     "names": {
       "la": "Fissura orbitalis superior",
       "en": "Superior orbital fissure",
@@ -49,6 +52,7 @@
   },
   {
     "id": "foramen_rotundum",
+    "level": "basic",
     "names": {
       "la": "Foramen rotundum",
       "en": "Foramen rotundum",
@@ -65,6 +69,7 @@
   },
   {
     "id": "foramen_ovale",
+    "level": "basic",
     "names": {
       "la": "Foramen ovale",
       "en": "Foramen ovale",
@@ -81,6 +86,7 @@
   },
   {
     "id": "foramen_spinosum",
+    "level": "medium",
     "names": {
       "la": "Foramen spinosum",
       "en": "Foramen spinosum",
@@ -97,6 +103,7 @@
   },
   {
     "id": "foramen_lacerum",
+    "level": "medium",
     "names": {
       "la": "Foramen lacerum",
       "en": "Foramen lacerum",
@@ -113,6 +120,7 @@
   },
   {
     "id": "canalis_caroticus",
+    "level": "basic",
     "names": {
       "la": "Canalis caroticus",
       "en": "Carotid canal",
@@ -129,6 +137,7 @@
   },
   {
     "id": "canalis_pterygoideus",
+    "level": "full",
     "names": {
       "la": "Canalis pterygoideus",
       "en": "Pterygoid canal",
@@ -145,6 +154,7 @@
   },
   {
     "id": "meatus_acusticus_internus",
+    "level": "basic",
     "names": {
       "la": "Meatus acusticus internus",
       "en": "Internal acoustic meatus",
@@ -161,6 +171,7 @@
   },
   {
     "id": "meatus_acusticus_externus",
+    "level": "basic",
     "names": {
       "la": "Meatus acusticus externus",
       "en": "External acoustic meatus",
@@ -177,6 +188,7 @@
   },
   {
     "id": "foramen_jugulare",
+    "level": "basic",
     "names": {
       "la": "Foramen jugulare",
       "en": "Jugular foramen",
@@ -193,6 +205,7 @@
   },
   {
     "id": "canalis_nervi_hypoglossi",
+    "level": "basic",
     "names": {
       "la": "Canalis nervi hypoglossi",
       "en": "Hypoglossal canal",
@@ -209,6 +222,7 @@
   },
   {
     "id": "foramen_magnum",
+    "level": "basic",
     "names": {
       "la": "Foramen magnum",
       "en": "Foramen magnum",
@@ -225,6 +239,7 @@
   },
   {
     "id": "foramen_stylomastoideum",
+    "level": "medium",
     "names": {
       "la": "Foramen stylomastoideum",
       "en": "Stylomastoid foramen",
@@ -241,6 +256,7 @@
   },
   {
     "id": "fissura_orbitalis_inferior",
+    "level": "medium",
     "names": {
       "la": "Fissura orbitalis inferior",
       "en": "Inferior orbital fissure",
@@ -257,6 +273,7 @@
   },
   {
     "id": "foramen_supraorbitale",
+    "level": "medium",
     "names": {
       "la": "Foramen supraorbitale",
       "en": "Supraorbital foramen",
@@ -273,6 +290,7 @@
   },
   {
     "id": "foramen_infraorbitale",
+    "level": "medium",
     "names": {
       "la": "Foramen infraorbitale",
       "en": "Infraorbital foramen",
@@ -289,6 +307,7 @@
   },
   {
     "id": "foramen_sphenopalatinum",
+    "level": "full",
     "names": {
       "la": "Foramen sphenopalatinum",
       "en": "Sphenopalatine foramen",
@@ -305,6 +324,7 @@
   },
   {
     "id": "foramen_palatinum_majus",
+    "level": "full",
     "names": {
       "la": "Foramen palatinum majus",
       "en": "Greater palatine foramen",
@@ -321,6 +341,7 @@
   },
   {
     "id": "foramen_incisivum",
+    "level": "full",
     "names": {
       "la": "Foramina incisiva",
       "en": "Incisive foramina",
@@ -337,6 +358,7 @@
   },
   {
     "id": "foramen_mandibulae",
+    "level": "medium",
     "names": {
       "la": "Foramen mandibulae",
       "en": "Mandibular foramen",
@@ -353,6 +375,7 @@
   },
   {
     "id": "foramen_mentale",
+    "level": "medium",
     "names": {
       "la": "Foramen mentale",
       "en": "Mental foramen",

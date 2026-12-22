@@ -1,5 +1,8 @@
+import type { DetailLevel } from '@/shared';
+
 import {
   type AtlasEntity,
+  filterByLevel,
   FORAMEN_ENTITIES,
   getContentId,
   getEntityNames,
@@ -42,10 +45,12 @@ const buildNameOptions = (entity: AtlasEntity, pool: AtlasEntity[]) => {
   return mixOptions(toNameOption(entity), wrong.map(toNameOption));
 };
 
-const buildForamenOptions = (entity: AtlasEntity) => {
-  const related = getRelatedForamina(entity);
-  const right = FORAMEN_ENTITIES.find((foramen) => foramen.id === related[0])!;
-  const wrong = FORAMEN_ENTITIES.filter((foramen) => !related.includes(foramen.id));
+const buildForamenOptions = (entity: AtlasEntity, detailLevel: DetailLevel) => {
+  const related = getRelatedForamina(entity, detailLevel);
+  const [right] = related;
+  const wrong = filterByLevel(FORAMEN_ENTITIES, detailLevel).filter(
+    (foramen) => !related.includes(foramen),
+  );
   return { options: mixOptions(toNameOption(right), wrong.map(toNameOption)), rightId: right.id };
 };
 
@@ -54,18 +59,26 @@ const toBonesOption = ({ id, suture }: SutureEntity): QuestionOption => ({
   label: getSutureBonesLabel(suture.bones),
 });
 
-const buildRelation = (entity: AtlasEntity, pool: AtlasEntity[]) => {
+const buildRelation = (entity: AtlasEntity, pool: AtlasEntity[], detailLevel: DetailLevel) => {
   if (entity.kind === 'muscle') {
     return { options: buildNameOptions(entity, pool), rightId: entity.id };
   }
   if (entity.kind === 'suture') {
-    const options = mixOptions(toBonesOption(entity), SUTURE_ENTITIES.map(toBonesOption));
+    const options = mixOptions(
+      toBonesOption(entity),
+      filterByLevel(SUTURE_ENTITIES, detailLevel).map(toBonesOption),
+    );
     return { options, rightId: entity.id };
   }
-  return buildForamenOptions(entity);
+  return buildForamenOptions(entity, detailLevel);
 };
 
-const buildQuestion = (entity: AtlasEntity, mode: QuestionMode, pool: AtlasEntity[]): Question => {
+const buildQuestion = (
+  entity: AtlasEntity,
+  mode: QuestionMode,
+  pool: AtlasEntity[],
+  detailLevel: DetailLevel,
+): Question => {
   const contentId = getContentId(entity);
   const base = { contentId, entityId: entity.id };
 
@@ -77,7 +90,7 @@ const buildQuestion = (entity: AtlasEntity, mode: QuestionMode, pool: AtlasEntit
     case 'name':
       return { ...base, acceptedIds: [contentId], options: buildNameOptions(entity, pool) };
     case 'relation': {
-      const { options, rightId } = buildRelation(entity, pool);
+      const { options, rightId } = buildRelation(entity, pool, detailLevel);
       return { ...base, acceptedIds: [rightId], options };
     }
   }
@@ -86,10 +99,11 @@ const buildQuestion = (entity: AtlasEntity, mode: QuestionMode, pool: AtlasEntit
 // Takes the least known structures first; `onlyIds` limits the round to past mistakes.
 export const buildRound = (
   { mode, topic }: RoundSettings,
+  detailLevel: DetailLevel,
   levels: Record<string, number>,
   onlyIds?: string[],
 ) => {
-  const pool = getPool(topic, mode);
+  const pool = getPool(topic, mode, detailLevel);
   const byContent = new Map(shuffle(pool).map((entity) => [getContentId(entity), entity]));
   const levelOf = (entity: AtlasEntity) => levels[getContentId(entity)] ?? 0;
 
@@ -97,5 +111,5 @@ export const buildRound = (
     .filter((entity) => !onlyIds || onlyIds.includes(getContentId(entity)))
     .sort((a, b) => levelOf(a) - levelOf(b))
     .slice(0, ROUND_LENGTH)
-    .map((entity) => buildQuestion(entity, mode, pool));
+    .map((entity) => buildQuestion(entity, mode, pool, detailLevel));
 };

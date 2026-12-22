@@ -1,4 +1,10 @@
-import type { Layer, SecondLanguage, Topic } from '@/shared';
+import {
+  DETAIL_LEVELS,
+  type DetailLevel,
+  type Layer,
+  type SecondLanguage,
+  type Topic,
+} from '@/shared';
 
 import bonesJson from './config/bones.json';
 import foraminaJson from './config/foramina.json';
@@ -144,6 +150,19 @@ const getEntityContent = (entity: AtlasEntity) => {
 // Paired bones and landmarks share one content record, so this id is the same for both sides.
 export const getContentId = (entity: AtlasEntity) => getEntityContent(entity).id;
 
+export const isEntityAvailable = (entity: AtlasEntity, detailLevel: DetailLevel) => {
+  const content = getEntityContent(entity);
+  return (
+    !('level' in content) ||
+    DETAIL_LEVELS.indexOf(content.level) <= DETAIL_LEVELS.indexOf(detailLevel)
+  );
+};
+
+export const filterByLevel = <Entity extends AtlasEntity>(
+  entities: Entity[],
+  detailLevel: DetailLevel,
+) => entities.filter((entity) => isEntityAvailable(entity, detailLevel));
+
 // Bones are always on screen, so they belong to no layer and no topic of their own.
 export const getEntityPlacement = (entity: AtlasEntity): null | { layer: Layer; topic: Topic } => {
   switch (entity.kind) {
@@ -163,6 +182,13 @@ export const getEntityPlacement = (entity: AtlasEntity): null | { layer: Layer; 
       return { layer: 'vessels', topic: 'vessels' };
   }
 };
+
+// Bone names belong to no structure, so that layer is never empty.
+export const isLayerAvailable = (layer: Layer, detailLevel: DetailLevel) =>
+  layer === 'labels' ||
+  filterByLevel([...ENTITY_BY_ID.values()], detailLevel).some(
+    (entity) => getEntityPlacement(entity)?.layer === layer,
+  );
 
 export const getEntityView = (entity: AtlasEntity) => {
   switch (entity.kind) {

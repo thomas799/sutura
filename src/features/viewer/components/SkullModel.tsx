@@ -1,9 +1,11 @@
 import {
   BONE_ENTITIES,
+  filterByLevel,
   FORAMEN_ENTITIES,
   LANDMARK_ENTITIES,
   SUTURE_ENTITIES,
 } from '@/features/atlas-content';
+import { useDetailLevelStore } from '@/shared';
 
 import { SKULL_MODEL_URL } from '../config';
 import { useLandmarkPositions } from '../hooks/useLandmarkPositions';
@@ -16,6 +18,7 @@ import { SutureMesh } from './SutureMesh';
 
 export const SkullModel = () => {
   const sources = useModelSources(SKULL_MODEL_URL);
+  const detailLevel = useDetailLevelStore((state) => state.detailLevel);
   const landmarkPositions = useLandmarkPositions();
 
   return (
@@ -24,15 +27,15 @@ export const SkullModel = () => {
         const source = sources.get(entity.id);
         return source && <BoneMesh entity={entity} key={entity.id} source={source} />;
       })}
-      {SUTURE_ENTITIES.map((entity) => {
+      {filterByLevel(SUTURE_ENTITIES, detailLevel).map((entity) => {
         const source = sources.get(entity.id);
         return source && <SutureMesh entity={entity} key={entity.id} source={source} />;
       })}
-      {LANDMARK_ENTITIES.map((entity) => {
+      {filterByLevel(LANDMARK_ENTITIES, detailLevel).map((entity) => {
         const position = landmarkPositions.get(entity.id);
         return position && <LandmarkMarker entity={entity} key={entity.id} position={position} />;
       })}
-      {FORAMEN_ENTITIES.map((entity) => (
+      {filterByLevel(FORAMEN_ENTITIES, detailLevel).map((entity) => (
         <ForamenMarkers entity={entity} key={entity.id} />
       ))}
       <BoneLabels sources={sources} />
