@@ -9,10 +9,9 @@ import { useExplodedPosition } from '../hooks/useExplodedPosition';
 import { useMeshPointerHandlers } from '../hooks/useMeshPointerHandlers';
 import { useSceneObject } from '../hooks/useSceneObject';
 import { useSectionPlanes } from '../hooks/useSectionPlanes';
+import { skipRaycast } from '../utils/raycast';
 
 type BoneMeshProps = { entity: BoneEntity; source: MeshSource };
-
-const skipRaycast = () => null;
 
 export const BoneMesh = ({ entity, source }: BoneMeshProps) => {
   const { color, emissive, isGhost, isHidden, opacity } = useBoneAppearance(entity);
@@ -28,7 +27,7 @@ export const BoneMesh = ({ entity, source }: BoneMeshProps) => {
       geometry={source.geometry}
       position={position}
       quaternion={source.node.quaternion}
-      raycast={isGhost ? skipRaycast : undefined}
+      raycast={isGhost || isHidden ? skipRaycast : undefined}
       ref={register}
       renderOrder={isGhost ? 1 : 0}
       scale={source.node.scale}

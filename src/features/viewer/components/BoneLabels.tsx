@@ -8,7 +8,9 @@ import { BoneLabel } from './BoneLabel';
 type BoneLabelsProps = { sources: Map<string, MeshSource> };
 
 export const BoneLabels = ({ sources }: BoneLabelsProps) => {
-  const isEnabled = useAtlasStore((state) => state.layers.labels && !state.pickHandler);
+  const isEnabled = useAtlasStore(
+    (state) => state.layers.bones && state.layers.labels && !state.pickHandler,
+  );
   const hiddenIds = useAtlasStore((state) => state.hiddenIds);
   const isolatedId = useAtlasStore((state) => state.isolatedId);
 

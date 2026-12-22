@@ -2,6 +2,7 @@ import { DissectionPanel } from '@/features/dissection-panel';
 import { HelpOverlay } from '@/features/help';
 import { InfoPanel } from '@/features/info-panel';
 import { LearningPanel, useIsLearning } from '@/features/learning';
+import { FilterBar } from '@/features/scene-filters';
 import { StructurePanel } from '@/features/structure-panel';
 import { Toolbar } from '@/features/toolbar';
 import { AtlasCanvas, HoverTooltip } from '@/features/viewer';
@@ -19,6 +20,7 @@ export const App = () => {
         {isLearning ? <LearningPanel /> : <StructurePanel />}
         <main className="relative min-w-0 flex-1">
           <AtlasCanvas />
+          {!isLearning && <FilterBar />}
           <DissectionPanel />
           <HelpOverlay />
         </main>
