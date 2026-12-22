@@ -11,5 +11,5 @@ export const SearchResults = ({ query }: SearchResultsProps) => {
 
   if (!results.length) return <p className="p-3 text-sm text-slate-500">{text.noResults}</p>;
 
-  return <EntityGroup entities={results} title={String(results.length)} />;
+  return <EntityGroup entities={results} isInitiallyOpen title={text.searchResults} />;
 };

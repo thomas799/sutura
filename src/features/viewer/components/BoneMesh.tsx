@@ -1,31 +1,27 @@
-import { DoubleSide, FrontSide, type Object3D } from 'three';
+import { DoubleSide, FrontSide } from 'three';
 
 import type { BoneEntity } from '@/features/atlas-content';
 
 import type { MeshSource } from '../types';
 
-import { GHOST_OPACITY } from '../config';
 import { useBoneAppearance } from '../hooks/useBoneAppearance';
 import { useExplodedPosition } from '../hooks/useExplodedPosition';
 import { useMeshPointerHandlers } from '../hooks/useMeshPointerHandlers';
+import { useSceneObject } from '../hooks/useSceneObject';
 import { useSectionPlanes } from '../hooks/useSectionPlanes';
-import { sceneRegistry } from '../sceneRegistry';
 
 type BoneMeshProps = { entity: BoneEntity; source: MeshSource };
 
 const skipRaycast = () => null;
 
 export const BoneMesh = ({ entity, source }: BoneMeshProps) => {
-  const { color, emissive, isGhost, isHidden } = useBoneAppearance(entity);
+  const { color, emissive, isGhost, isHidden, opacity } = useBoneAppearance(entity);
   const handlers = useMeshPointerHandlers(entity.id);
   const planes = useSectionPlanes();
   const position = useExplodedPosition(source.node.position, source);
   const isCut = planes.length > 0;
 
-  const register = (object: null | Object3D) => {
-    if (object) sceneRegistry.objects.set(entity.id, object);
-    else sceneRegistry.objects.delete(entity.id);
-  };
+  const register = useSceneObject(entity.id);
 
   return (
     <mesh
@@ -46,7 +42,7 @@ export const BoneMesh = ({ entity, source }: BoneMeshProps) => {
         depthWrite={!isGhost}
         emissive={emissive}
         key={`${isGhost}-${isCut}`}
-        opacity={isGhost ? GHOST_OPACITY : 1}
+        opacity={opacity}
         roughness={0.75}
         side={isCut ? DoubleSide : FrontSide}
         transparent={isGhost}

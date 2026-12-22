@@ -1,20 +1,24 @@
 import { type ChangeEvent, useState } from 'react';
 
-import { useUiText } from '@/shared';
+import { useAtlasStore, useUiText } from '@/shared';
 
 import { STRUCTURE_GROUPS } from '../config';
 import { EntityGroup } from './EntityGroup';
 import { SearchResults } from './SearchResults';
+import { TopicTabs } from './TopicTabs';
 
 export const StructurePanel = () => {
   const text = useUiText();
+  const topic = useAtlasStore((state) => state.topic);
   const [query, setQuery] = useState('');
 
   const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value);
+  const handleTopicOpen = () => setQuery('');
 
   return (
     <aside className="flex w-72 shrink-0 flex-col border-r border-white/10 bg-slate-900">
-      <div className="border-b border-white/10 p-3">
+      <div className="flex flex-col gap-2 border-b border-white/10 p-3">
+        <TopicTabs onOpen={handleTopicOpen} />
         <input
           className="w-full rounded-md bg-slate-800 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500"
           id="structure-search"
@@ -28,9 +32,10 @@ export const StructurePanel = () => {
         {query ? (
           <SearchResults query={query} />
         ) : (
-          STRUCTURE_GROUPS.map((group) => (
+          STRUCTURE_GROUPS[topic].map((group, index) => (
             <EntityGroup
               entities={group.entities}
+              isInitiallyOpen={index === 0}
               key={group.titleKey}
               title={text[group.titleKey]}
             />

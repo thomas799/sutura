@@ -4,11 +4,11 @@ import { Vector3 } from 'three';
 
 import { LANDMARK_ENTITIES } from '@/features/atlas-content';
 
-import { MODEL_URL } from '../config';
+import { SKULL_MODEL_URL } from '../config';
 
 // Landmarks ship as empty GLB nodes named by their entity id.
 export const useLandmarkPositions = () => {
-  const { scene } = useGLTF(MODEL_URL);
+  const { scene } = useGLTF(SKULL_MODEL_URL);
 
   return useMemo(() => {
     const positions = new Map<string, Vector3>();

@@ -1,5 +1,5 @@
 import { type AtlasEntity, getEntityTitle } from '@/features/atlas-content';
-import { focusEntity } from '@/features/viewer';
+import { openEntity } from '@/features/viewer';
 import { useAtlasStore, useUiText } from '@/shared';
 
 import { VisibilityCheckbox } from './VisibilityCheckbox';
@@ -11,17 +11,11 @@ export const EntityRow = ({ entity, swatch }: EntityRowProps) => {
   const secondLanguage = useAtlasStore((state) => state.secondLanguage);
   const isSelected = useAtlasStore((state) => state.selectedId === entity.id);
   const isHidden = useAtlasStore((state) => Boolean(state.hiddenIds[entity.id]));
-  const select = useAtlasStore((state) => state.select);
   const setHovered = useAtlasStore((state) => state.setHovered);
   const hide = useAtlasStore((state) => state.hide);
   const show = useAtlasStore((state) => state.show);
 
-  const handleSelect = () => {
-    if (isHidden) show(entity.id);
-    select(entity.id);
-    focusEntity(entity.id);
-  };
-
+  const handleSelect = () => openEntity(entity.id);
   const handleVisibilityChange = (isVisible: boolean) =>
     isVisible ? show(entity.id) : hide(entity.id);
   const handleEnter = () => setHovered(entity.id);
@@ -41,6 +35,7 @@ export const EntityRow = ({ entity, swatch }: EntityRowProps) => {
       {swatch && <span className="size-2.5 shrink-0 rounded-full" style={{ background: swatch }} />}
       <button className="min-w-0 flex-1 text-left" onClick={handleSelect} type="button">
         <div className={`truncate text-sm ${isHidden ? 'text-slate-500' : 'text-slate-100'}`}>
+          {entity.kind === 'nerve' && `${entity.nerve.number} · `}
           {entity.latin}
         </div>
         <div className="truncate text-xs text-slate-400">

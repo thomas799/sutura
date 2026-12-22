@@ -9,7 +9,10 @@ const isTyping = (target: EventTarget | null) =>
 const handleKeyDown = (event: KeyboardEvent) => {
   if (isTyping(event.target) || event.metaKey || event.ctrlKey) return;
 
-  const { hide, isolate, select, selectedId, showAll } = useAtlasStore.getState();
+  const { hide, isolate, pickHandler, select, selectedId, showAll } = useAtlasStore.getState();
+
+  // During a quiz these keys would hide or reveal the answer.
+  if (pickHandler) return;
 
   switch (event.key.toLowerCase()) {
     case '/':

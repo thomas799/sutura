@@ -7,12 +7,16 @@ import { useAtlasStore } from '@/shared';
 import { CAMERA_VIEWS } from '../config';
 import { sceneRegistry } from '../sceneRegistry';
 import { SkullModel } from './SkullModel';
+import { SoftTissueLayers } from './SoftTissueLayers';
 
 const registerControls = (controls: CameraControls | null) => {
   sceneRegistry.controls = controls;
 };
 
-const clearSelection = () => useAtlasStore.getState().select(null);
+const clearSelection = () => {
+  const { pickHandler, select } = useAtlasStore.getState();
+  if (!pickHandler) select(null);
+};
 
 const enableClipping = ({ gl }: RootState) => {
   gl.localClippingEnabled = true;
@@ -32,6 +36,7 @@ export const AtlasCanvas = () => (
     <Suspense fallback={null}>
       <SkullModel />
     </Suspense>
+    <SoftTissueLayers />
     <CameraControls makeDefault maxDistance={9} minDistance={0.6} ref={registerControls} />
   </Canvas>
 );

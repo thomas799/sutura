@@ -1,5 +1,5 @@
 import type { CameraView } from '@/features/viewer';
-import type { UiTextKey } from '@/shared';
+import type { Layer, UiTextKey } from '@/shared';
 
 export const VIEW_BUTTONS: { labelKey: UiTextKey; view: CameraView }[] = [
   { labelKey: 'viewFront', view: 'front' },
@@ -8,6 +8,16 @@ export const VIEW_BUTTONS: { labelKey: UiTextKey; view: CameraView }[] = [
   { labelKey: 'viewTop', view: 'top' },
   { labelKey: 'viewBottom', view: 'bottom' },
   { labelKey: 'viewBack', view: 'back' },
+];
+
+export const LAYER_OPTIONS: { labelKey: UiTextKey; layer: Layer }[] = [
+  { labelKey: 'sutures', layer: 'sutures' },
+  { labelKey: 'landmarks', layer: 'landmarks' },
+  { labelKey: 'foramina', layer: 'foramina' },
+  { labelKey: 'nerves', layer: 'nerves' },
+  { labelKey: 'muscles', layer: 'muscles' },
+  { labelKey: 'vessels', layer: 'vessels' },
+  { labelKey: 'labels', layer: 'labels' },
 ];
 
 export const BUTTON_CLASS =

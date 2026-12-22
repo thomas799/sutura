@@ -1,4 +1,4 @@
-import type { Object3D, Vector3 } from 'three';
+import type { Vector3 } from 'three';
 
 import type { LandmarkEntity } from '@/features/atlas-content';
 
@@ -7,7 +7,7 @@ import { useAtlasStore, useDissectionStore } from '@/shared';
 import { LANDMARK_COLOR, LANDMARK_RADIUS, SELECTED_EMISSIVE } from '../config';
 import { useLandmarkVisibility } from '../hooks/useLandmarkVisibility';
 import { useMeshPointerHandlers } from '../hooks/useMeshPointerHandlers';
-import { sceneRegistry } from '../sceneRegistry';
+import { useSceneObject } from '../hooks/useSceneObject';
 import { getSectionPlane, isPointClipped } from '../utils/section';
 
 type LandmarkMarkerProps = { entity: LandmarkEntity; position: Vector3 };
@@ -24,10 +24,7 @@ export const LandmarkMarker = ({ entity, position }: LandmarkMarkerProps) => {
   const isHovered = useAtlasStore((state) => state.hoveredId === entity.id);
   const handlers = useMeshPointerHandlers(entity.id);
 
-  const register = (object: null | Object3D) => {
-    if (object) sceneRegistry.objects.set(entity.id, object);
-    else sceneRegistry.objects.delete(entity.id);
-  };
+  const register = useSceneObject(entity.id);
 
   return (
     <mesh

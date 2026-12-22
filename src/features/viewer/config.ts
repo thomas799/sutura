@@ -1,11 +1,32 @@
-import type { Bone } from '@/features/atlas-content';
+import type { Bone, Muscle, Vessel } from '@/features/atlas-content';
 
-export const MODEL_URL = `${import.meta.env.BASE_URL}models/skull.glb`;
+const MODELS_URL = `${import.meta.env.BASE_URL}models`;
+
+export const SKULL_MODEL_URL = `${MODELS_URL}/skull.glb`;
+export const MUSCLES_MODEL_URL = `${MODELS_URL}/muscles.glb`;
+export const NERVES_MODEL_URL = `${MODELS_URL}/nerves.glb`;
+export const VESSELS_MODEL_URL = `${MODELS_URL}/vessels.glb`;
 
 export const BONE_COLOR = '#e9dfc9';
 export const HOVER_EMISSIVE = '#2a2a2a';
 export const SELECTED_EMISSIVE = '#1e3a8a';
 export const GHOST_OPACITY = 0.12;
+export const SEE_THROUGH_OPACITY = 0.28;
+
+export const MUSCLE_COLORS: Record<Muscle['group'], string> = {
+  facial: '#c8675c',
+  masticatory: '#a8433f',
+};
+export const VESSEL_COLORS: Record<Vessel['group'], string> = {
+  artery: '#ef4444',
+  sinus: '#6366f1',
+  vein: '#3b82f6',
+};
+
+// How strongly a selected structure shows through whatever covers it.
+export const COVERED_SELECTION_OPACITY = 0.45;
+export const SELECTED_SOFT_COLOR = '#ffd60a';
+export const FADED_OPACITY = 0.12;
 
 // Distinct hues for the study colour mode, keyed by anatomical bone id.
 export const STUDY_COLORS: Record<Bone['id'], string> = {
@@ -60,6 +81,9 @@ export const EXPLODE_SCALE = 1;
 
 export const LANDMARK_COLOR = '#22d3ee';
 export const LANDMARK_RADIUS = 0.035;
+export const FORAMEN_COLOR = '#34d399';
+export const FORAMEN_RADIUS = 0.017;
 
 // Smallest box edge the camera zooms to when focusing an entity, in scene units.
 export const FOCUS_MIN_SIZE = 0.6;
+export const FOCUS_MARGIN = 1.9;

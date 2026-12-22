@@ -1,22 +1,16 @@
 import { getEntity, getEntityTitle } from '@/features/atlas-content';
-import { focusEntity } from '@/features/viewer';
+import { openEntity } from '@/features/viewer';
 import { useAtlasStore } from '@/shared';
 
 type EntityLinkProps = { id: string };
 
 export const EntityLink = ({ id }: EntityLinkProps) => {
-  const select = useAtlasStore((state) => state.select);
-  const show = useAtlasStore((state) => state.show);
   const secondLanguage = useAtlasStore((state) => state.secondLanguage);
   const entity = getEntity(id);
 
   if (!entity) return null;
 
-  const handleClick = () => {
-    show(id);
-    select(id);
-    focusEntity(id);
-  };
+  const handleClick = () => openEntity(id);
 
   return (
     <button

@@ -8,7 +8,7 @@ const OFFSET = 14;
 // Follows the cursor through a ref so pointer movement does not re-render React.
 export const HoverTooltip = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const hoveredId = useAtlasStore((state) => state.hoveredId);
+  const hoveredId = useAtlasStore((state) => (state.pickHandler ? null : state.hoveredId));
   const secondLanguage = useAtlasStore((state) => state.secondLanguage);
   const entity = hoveredId ? getEntity(hoveredId) : undefined;
 
