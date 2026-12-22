@@ -1,0 +1,25 @@
+// Mesh ids must match `id` values in src/features/atlas-content/config/muscles.json.
+// Numbers are BodyParts3D FMA ids; both sides are merged into one mesh.
+export const MUSCLE_PARTS: Record<string, number[]> = {
+  musculus_buccinator: [46835, 46836],
+  musculus_corrugator_supercilii: [46796, 46797],
+  musculus_depressor_anguli_oris: [46829, 46830],
+  musculus_depressor_labii_inferioris: [46817, 46818],
+  musculus_levator_anguli_oris: [46823, 46824],
+  musculus_levator_labii_superioris: [46806, 46807],
+  musculus_levator_labii_superioris_alaeque_nasi: [46803, 46804],
+  musculus_masseter: [49001, 49002, 49004, 49005],
+  musculus_mentalis: [46826, 46827],
+  musculus_nasalis: [55606, 55607],
+  musculus_occipitofrontalis: [46759, 46760, 46761, 46762],
+  musculus_orbicularis_oculi: [46782, 46783, 46785, 46786],
+  musculus_orbicularis_oris: [46841],
+  musculus_procerus: [55610, 55611],
+  musculus_pterygoideus_lateralis: [49022, 49023, 49024, 49025],
+  musculus_pterygoideus_medialis: [49012, 49013],
+  musculus_risorius: [46839, 46840],
+  musculus_temporalis: [49007, 49008],
+  musculus_zygomaticus_major: [46812, 46813],
+  musculus_zygomaticus_minor: [46814, 46815],
+  platysma: [45739, 45740],
+};

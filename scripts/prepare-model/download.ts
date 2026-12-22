@@ -1,20 +1,24 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
-import { CACHE_DIR, SOURCE_URL } from './config.ts';
+import { BODY_PARTS_URL, CACHE_DIR, Z_ANATOMY_URL, type ZAnatomyFile } from './config/sources.ts';
 
-export const loadSourceStl = async (fmaId: number): Promise<Buffer> => {
-  const file = join(CACHE_DIR, `FMA${fmaId}.stl`);
+const loadCached = async (url: string, cacheName: string): Promise<Buffer> => {
+  const file = join(CACHE_DIR, cacheName);
 
   if (!existsSync(file)) {
-    const response = await fetch(`${SOURCE_URL}/FMA${fmaId}.stl`);
-    if (!response.ok) {
-      throw new Error(`Failed to download FMA${fmaId}: ${response.status}`);
-    }
-    await mkdir(CACHE_DIR, { recursive: true });
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Failed to download ${url}: ${response.status}`);
+    await mkdir(dirname(file), { recursive: true });
     await writeFile(file, Buffer.from(await response.arrayBuffer()));
   }
 
   return readFile(file);
 };
+
+export const loadSourceStl = (fmaId: number) =>
+  loadCached(`${BODY_PARTS_URL}/FMA${fmaId}.stl`, `bodyparts3d/FMA${fmaId}.stl`);
+
+export const loadSourceFbx = (name: ZAnatomyFile) =>
+  loadCached(`${Z_ANATOMY_URL}/${name}.fbx`, `z-anatomy/${name}.fbx`);
