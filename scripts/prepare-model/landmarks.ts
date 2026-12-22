@@ -1,3 +1,5 @@
+import type { Point } from './geometry.ts';
+
 import { findNearVertices } from './sutures.ts';
 
 type Positions = Float32Array;
@@ -11,19 +13,17 @@ export const findJunctionPoint = (bones: Positions[], contactDistance: number) =
     .map((other) => findNearVertices(first, other, contactDistance))
     .reduce((acc, near) => acc.map((value, i) => value & near[i]));
 
-  const candidates: [number, number, number][] = [];
+  const candidates: Point[] = [];
   for (let v = 0; v < nearAll.length; v++) {
     if (nearAll[v]) candidates.push([first[v * 3], first[v * 3 + 1], first[v * 3 + 2]]);
   }
   if (!candidates.length) return null;
 
-  const radius = (p: [number, number, number]) => Math.hypot(...p);
+  const radius = (p: Point) => Math.hypot(...p);
   const outermost = Math.max(...candidates.map(radius));
   const shell = candidates.filter((p) => radius(p) > outermost - OUTER_SHELL);
 
-  return [0, 1, 2].map((axis) => shell.reduce((sum, p) => sum + p[axis], 0) / shell.length) as [
-    number,
-    number,
-    number,
-  ];
+  return [0, 1, 2].map(
+    (axis) => shell.reduce((sum, p) => sum + p[axis], 0) / shell.length,
+  ) as Point;
 };

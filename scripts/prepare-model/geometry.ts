@@ -1,31 +1,19 @@
+import { SKULL_CENTER } from './config/sources.ts';
+
+export type Point = [number, number, number];
+
 // Source data is millimetres, X = patient left, Y = posterior, Z = up.
 // The app works in Y-up decimetres with the face looking at +Z.
-export const toSceneSpace = (positions: Float32Array, center: [number, number, number]) => {
+export const toSceneSpace = (positions: Float32Array) => {
   const result = new Float32Array(positions.length);
 
   for (let i = 0; i < positions.length; i += 3) {
-    result[i] = (positions[i] - center[0]) / 100;
-    result[i + 1] = (positions[i + 2] - center[2]) / 100;
-    result[i + 2] = -(positions[i + 1] - center[1]) / 100;
+    result[i] = (positions[i] - SKULL_CENTER[0]) / 100;
+    result[i + 1] = (positions[i + 2] - SKULL_CENTER[2]) / 100;
+    result[i + 2] = -(positions[i + 1] - SKULL_CENTER[1]) / 100;
   }
 
   return result;
-};
-
-export const getBoundsCenter = (positionSets: Float32Array[]): [number, number, number] => {
-  const min = [Infinity, Infinity, Infinity];
-  const max = [-Infinity, -Infinity, -Infinity];
-
-  for (const positions of positionSets) {
-    for (let i = 0; i < positions.length; i += 3) {
-      for (let axis = 0; axis < 3; axis++) {
-        min[axis] = Math.min(min[axis], positions[i + axis]);
-        max[axis] = Math.max(max[axis], positions[i + axis]);
-      }
-    }
-  }
-
-  return [0, 1, 2].map((axis) => (min[axis] + max[axis]) / 2) as [number, number, number];
 };
 
 export const computeVertexNormals = (positions: Float32Array, indices: Uint32Array) => {
@@ -51,4 +39,34 @@ export const computeVertexNormals = (positions: Float32Array, indices: Uint32Arr
   }
 
   return normals;
+};
+
+export const mergePositions = (sets: Float32Array[]) => {
+  const merged = new Float32Array(sets.reduce((sum, set) => sum + set.length, 0));
+  let offset = 0;
+  for (const set of sets) {
+    merged.set(set, offset);
+    offset += set.length;
+  }
+  return merged;
+};
+
+// Expects an unindexed triangle list; drops every triangle that reaches below the height.
+export const cutBelow = (positions: Float32Array, height: number) => {
+  const kept: number[] = [];
+  for (let t = 0; t < positions.length; t += 9) {
+    if (Math.min(positions[t + 1], positions[t + 4], positions[t + 7]) < height) continue;
+    for (let k = 0; k < 9; k++) kept.push(positions[t + k]);
+  }
+  return new Float32Array(kept);
+};
+
+// Swaps the second and third corner of every triangle.
+export const flipWinding = (positions: Float32Array) => {
+  const flipped = new Float32Array(positions);
+  for (let t = 0; t < positions.length; t += 9) {
+    flipped.set(positions.subarray(t + 6, t + 9), t + 3);
+    flipped.set(positions.subarray(t + 3, t + 6), t + 6);
+  }
+  return flipped;
 };
