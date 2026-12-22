@@ -1,4 +1,5 @@
 import type { Bone, Muscle, Vessel } from '@/features/atlas-content';
+import type { Layer } from '@/shared';
 
 const MODELS_URL = `${import.meta.env.BASE_URL}models`;
 
@@ -45,6 +46,8 @@ export const STUDY_COLORS: Record<Bone['id'], string> = {
   os_zygomaticum: '#fca5a5',
   vomer: '#c084fc',
 };
+
+export const BONE_DETAIL_LAYERS: Layer[] = ['foramina', 'landmarks', 'sutures'];
 
 const DISTANCE = 5;
 

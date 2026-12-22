@@ -10,6 +10,7 @@ import { MenuCheckbox } from './MenuCheckbox';
 export const LayersMenu = () => {
   const text = useUiText();
   const [isOpen, setIsOpen] = useState(false);
+  const hasBones = useAtlasStore((state) => state.layers.bones);
   const isStudyColored = useAtlasStore((state) => state.colorMode === 'study');
   const detailLevel = useDetailLevelStore((state) => state.detailLevel);
   const setColorMode = useAtlasStore((state) => state.setColorMode);
@@ -22,7 +23,8 @@ export const LayersMenu = () => {
     <div className="relative">
       <button
         aria-expanded={isOpen}
-        className={`${BUTTON_CLASS} ${isOpen ? ACTIVE_BUTTON_CLASS : ''}`}
+        className={`${BUTTON_CLASS} disabled:opacity-40 ${isOpen ? ACTIVE_BUTTON_CLASS : ''}`}
+        disabled={!hasBones}
         onClick={handleToggle}
         title={text.hintLayers}
         type="button"

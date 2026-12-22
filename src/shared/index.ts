@@ -4,12 +4,4 @@ export { useUiText } from './hooks/useUiText';
 export { useAtlasStore } from './store/useAtlasStore';
 export { useDetailLevelStore } from './store/useDetailLevelStore';
 export { useDissectionStore } from './store/useDissectionStore';
-export type {
-  ColorMode,
-  DetailLevel,
-  Layer,
-  ScenePreset,
-  SecondLanguage,
-  SectionMode,
-  Topic,
-} from './types';
+export type { ColorMode, DetailLevel, Layer, SecondLanguage, SectionMode, Topic } from './types';
