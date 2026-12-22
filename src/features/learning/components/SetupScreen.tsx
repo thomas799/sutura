@@ -1,3 +1,5 @@
+import { DetailLevelSwitch } from '@/features/detail-level';
+
 import { MODE_OPTIONS, TOPIC_OPTIONS } from '../config/rounds';
 import { useLearningStore } from '../hooks/useLearningStore';
 import { useLearningText } from '../hooks/useLearningText';
@@ -15,6 +17,7 @@ export const SetupScreen = () => {
 
   return (
     <>
+      <DetailLevelSwitch />
       <section>
         <h3 className={HEADING_CLASS}>{text.chooseTopic}</h3>
         <div className="flex flex-col gap-1.5">

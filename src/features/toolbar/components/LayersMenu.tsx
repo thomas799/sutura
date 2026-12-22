@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-import { useAtlasStore, useUiText } from '@/shared';
+import { isLayerAvailable } from '@/features/atlas-content';
+import { useAtlasStore, useDetailLevelStore, useUiText } from '@/shared';
 
 import { ACTIVE_BUTTON_CLASS, BUTTON_CLASS, LAYER_OPTIONS } from '../config';
 import { LayerOption } from './LayerOption';
@@ -10,6 +11,7 @@ export const LayersMenu = () => {
   const text = useUiText();
   const [isOpen, setIsOpen] = useState(false);
   const isStudyColored = useAtlasStore((state) => state.colorMode === 'study');
+  const detailLevel = useDetailLevelStore((state) => state.detailLevel);
   const setColorMode = useAtlasStore((state) => state.setColorMode);
 
   const handleToggle = () => setIsOpen(!isOpen);
@@ -36,9 +38,11 @@ export const LayersMenu = () => {
             type="button"
           />
           <div className="absolute left-0 top-full z-40 mt-2 flex w-60 flex-col rounded-lg border border-white/10 bg-slate-900 p-2 shadow-xl">
-            {LAYER_OPTIONS.map(({ labelKey, layer }) => (
-              <LayerOption key={layer} label={text[labelKey]} layer={layer} />
-            ))}
+            {LAYER_OPTIONS.filter(({ layer }) => isLayerAvailable(layer, detailLevel)).map(
+              ({ labelKey, layer }) => (
+                <LayerOption key={layer} label={text[labelKey]} layer={layer} />
+              ),
+            )}
             <MenuCheckbox
               isChecked={isStudyColored}
               label={text.colorStudy}

@@ -20,6 +20,7 @@ export type {
 export {
   BONE_ENTITIES,
   BONES,
+  filterByLevel,
   FORAMEN_ENTITIES,
   getBone,
   getContentId,
@@ -31,6 +32,8 @@ export {
   getEntityTitle,
   getEntityView,
   getSuturesOfBone,
+  isEntityAvailable,
+  isLayerAvailable,
   LANDMARK_ENTITIES,
   LANDMARKS,
   MUSCLE_ENTITIES,

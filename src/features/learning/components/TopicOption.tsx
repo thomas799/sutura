@@ -1,4 +1,4 @@
-import { type Topic, useAtlasStore } from '@/shared';
+import { type Topic, useAtlasStore, useDetailLevelStore } from '@/shared';
 
 import type { Localized } from '../types';
 
@@ -17,7 +17,8 @@ export const TopicOption = ({ title, topic }: TopicOptionProps) => {
   const isActive = useLearningStore((state) => state.settings.topic === topic);
   const setSettings = useLearningStore((state) => state.setSettings);
   const levels = useProgressStore((state) => state.levels);
-  const contentIds = getTopicContentIds(topic);
+  const detailLevel = useDetailLevelStore((state) => state.detailLevel);
+  const contentIds = getTopicContentIds(topic, detailLevel);
   const learnedCount = contentIds.filter((id) => (levels[id] ?? 0) >= LEARNED_LEVEL).length;
 
   const handleClick = () => setSettings({ topic });

@@ -1,6 +1,7 @@
 [
   {
     "id": "musculus_temporalis",
+    "level": "basic",
     "group": "masticatory",
     "view": "left",
     "nerve": "nervus_mandibularis",
@@ -27,6 +28,7 @@
   },
   {
     "id": "musculus_masseter",
+    "level": "basic",
     "group": "masticatory",
     "view": "left",
     "nerve": "nervus_mandibularis",
@@ -53,6 +55,7 @@
   },
   {
     "id": "musculus_pterygoideus_medialis",
+    "level": "medium",
     "group": "masticatory",
     "view": "back",
     "nerve": "nervus_mandibularis",
@@ -82,6 +85,7 @@
   },
   {
     "id": "musculus_pterygoideus_lateralis",
+    "level": "medium",
     "group": "masticatory",
     "view": "left",
     "nerve": "nervus_mandibularis",
@@ -111,6 +115,7 @@
   },
   {
     "id": "musculus_occipitofrontalis",
+    "level": "basic",
     "group": "facial",
     "view": "left",
     "nerve": "nervus_facialis",
@@ -137,6 +142,7 @@
   },
   {
     "id": "musculus_procerus",
+    "level": "full",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -160,6 +166,7 @@
   },
   {
     "id": "musculus_corrugator_supercilii",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -186,6 +193,7 @@
   },
   {
     "id": "musculus_orbicularis_oculi",
+    "level": "basic",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -212,6 +220,7 @@
   },
   {
     "id": "musculus_nasalis",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -241,6 +250,7 @@
   },
   {
     "id": "musculus_levator_labii_superioris_alaeque_nasi",
+    "level": "full",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -267,6 +277,7 @@
   },
   {
     "id": "musculus_levator_labii_superioris",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -293,6 +304,7 @@
   },
   {
     "id": "musculus_zygomaticus_minor",
+    "level": "full",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -319,6 +331,7 @@
   },
   {
     "id": "musculus_zygomaticus_major",
+    "level": "basic",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -339,6 +352,7 @@
   },
   {
     "id": "musculus_levator_anguli_oris",
+    "level": "full",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -359,6 +373,7 @@
   },
   {
     "id": "musculus_risorius",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -382,6 +397,7 @@
   },
   {
     "id": "musculus_buccinator",
+    "level": "basic",
     "group": "facial",
     "view": "left",
     "nerve": "nervus_facialis",
@@ -408,6 +424,7 @@
   },
   {
     "id": "musculus_orbicularis_oris",
+    "level": "basic",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -434,6 +451,7 @@
   },
   {
     "id": "musculus_depressor_anguli_oris",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -454,6 +472,7 @@
   },
   {
     "id": "musculus_depressor_labii_inferioris",
+    "level": "full",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -477,6 +496,7 @@
   },
   {
     "id": "musculus_mentalis",
+    "level": "medium",
     "group": "facial",
     "view": "front",
     "nerve": "nervus_facialis",
@@ -500,6 +520,7 @@
   },
   {
     "id": "platysma",
+    "level": "medium",
     "group": "facial",
     "view": "left",
     "nerve": "nervus_facialis",
