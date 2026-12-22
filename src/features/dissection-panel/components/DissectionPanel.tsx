@@ -10,6 +10,7 @@ export const DissectionPanel = () => {
   const section = useDissectionStore((state) => state.section);
   const sectionOffset = useDissectionStore((state) => state.sectionOffset);
   const explode = useDissectionStore((state) => state.explode);
+  const hasBones = useAtlasStore((state) => state.layers.bones);
   const isSeeThrough = useAtlasStore((state) => state.isSeeThrough);
   const toggleSeeThrough = useAtlasStore((state) => state.toggleSeeThrough);
   const setSection = useDissectionStore((state) => state.setSection);
@@ -26,25 +27,29 @@ export const DissectionPanel = () => {
       <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
         {text.inside}
       </h3>
-      <button
-        className="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-100 hover:bg-slate-700"
-        onClick={handleRemoveCalvaria}
-        type="button"
-      >
-        {text.removeCalvaria}
-      </button>
-      <label
-        className="flex cursor-pointer items-center gap-2 text-xs text-slate-200"
-        title={text.hintSeeThrough}
-      >
-        <input
-          checked={isSeeThrough}
-          className="size-4 accent-blue-500"
-          onChange={toggleSeeThrough}
-          type="checkbox"
-        />
-        {text.seeThrough}
-      </label>
+      {hasBones && (
+        <>
+          <button
+            className="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-100 hover:bg-slate-700"
+            onClick={handleRemoveCalvaria}
+            type="button"
+          >
+            {text.removeCalvaria}
+          </button>
+          <label
+            className="flex cursor-pointer items-center gap-2 text-xs text-slate-200"
+            title={text.hintSeeThrough}
+          >
+            <input
+              checked={isSeeThrough}
+              className="size-4 accent-blue-500"
+              onChange={toggleSeeThrough}
+              type="checkbox"
+            />
+            {text.seeThrough}
+          </label>
+        </>
+      )}
       <div className="flex flex-col gap-1">
         <span className="text-xs text-slate-300">{text.section}</span>
         <div className="flex flex-wrap gap-1">
@@ -62,7 +67,9 @@ export const DissectionPanel = () => {
           value={sectionOffset}
         />
       )}
-      <RangeField label={text.explode} max={1} min={0} onChange={setExplode} value={explode} />
+      {hasBones && (
+        <RangeField label={text.explode} max={1} min={0} onChange={setExplode} value={explode} />
+      )}
     </div>
   );
 };

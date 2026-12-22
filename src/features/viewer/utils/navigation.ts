@@ -1,6 +1,7 @@
 import { getEntity, getEntityPlacement, isEntityAvailable } from '@/features/atlas-content';
 import {
   type DetailLevel,
+  type ScenePreset,
   type Topic,
   useAtlasStore,
   useDetailLevelStore,
@@ -10,9 +11,9 @@ import {
 import { focusEntity } from './camera';
 
 // Soft tissue has nowhere to be on an exploded skull, so a new topic starts with it assembled.
-export const openTopic = (topic: Topic) => {
+export const openTopic = (topic: Topic, preset?: ScenePreset) => {
   useDissectionStore.getState().setExplode(0);
-  useAtlasStore.getState().setTopic(topic);
+  useAtlasStore.getState().setTopic(topic, preset);
 };
 
 // Whatever the new level leaves out must not stay selected or isolated.
@@ -35,10 +36,13 @@ export const openEntity = (id: string) => {
   const entity = getEntity(id);
   if (!entity) return;
 
-  const placement = getEntityPlacement(entity);
-  const { isolatedId, layers, select, show } = useAtlasStore.getState();
+  const { layer, topic } = getEntityPlacement(entity);
+  const { isolatedId, layers, select, show, toggleLayer } = useAtlasStore.getState();
 
-  if (placement && !layers[placement.layer]) openTopic(placement.topic);
+  if (!layers[layer]) {
+    if (topic) openTopic(topic);
+    else toggleLayer(layer);
+  }
   if (isolatedId && isolatedId !== id) useAtlasStore.setState({ isolatedId: null });
   show(id);
   select(id);

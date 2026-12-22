@@ -163,11 +163,11 @@ export const filterByLevel = <Entity extends AtlasEntity>(
   detailLevel: DetailLevel,
 ) => entities.filter((entity) => isEntityAvailable(entity, detailLevel));
 
-// Bones are always on screen, so they belong to no layer and no topic of their own.
-export const getEntityPlacement = (entity: AtlasEntity): null | { layer: Layer; topic: Topic } => {
+// Bones take part in every topic, so they have none of their own.
+export const getEntityPlacement = (entity: AtlasEntity): { layer: Layer; topic?: Topic } => {
   switch (entity.kind) {
     case 'bone':
-      return null;
+      return { layer: 'bones' };
     case 'foramen':
       return { layer: 'foramina', topic: 'nerves' };
     case 'landmark':
@@ -187,7 +187,7 @@ export const getEntityPlacement = (entity: AtlasEntity): null | { layer: Layer; 
 export const isLayerAvailable = (layer: Layer, detailLevel: DetailLevel) =>
   layer === 'labels' ||
   filterByLevel([...ENTITY_BY_ID.values()], detailLevel).some(
-    (entity) => getEntityPlacement(entity)?.layer === layer,
+    (entity) => getEntityPlacement(entity).layer === layer,
   );
 
 export const getEntityView = (entity: AtlasEntity) => {
