@@ -11,13 +11,9 @@ export const VIEW_BUTTONS: { labelKey: UiTextKey; view: CameraView }[] = [
 ];
 
 export const LAYER_OPTIONS: { labelKey: UiTextKey; layer: Layer }[] = [
-  { labelKey: 'bones', layer: 'bones' },
   { labelKey: 'sutures', layer: 'sutures' },
   { labelKey: 'landmarks', layer: 'landmarks' },
   { labelKey: 'foramina', layer: 'foramina' },
-  { labelKey: 'nerves', layer: 'nerves' },
-  { labelKey: 'muscles', layer: 'muscles' },
-  { labelKey: 'vessels', layer: 'vessels' },
   { labelKey: 'labels', layer: 'labels' },
 ];
 

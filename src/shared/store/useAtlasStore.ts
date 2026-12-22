@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 
-import type { ColorMode, Layer, ScenePreset, SecondLanguage, Topic } from '../types';
+import type { ColorMode, Layer, SecondLanguage, Topic } from '../types';
 
-import { TOPIC_PRESETS } from '../config/topics';
+import { INNER_LAYERS, TOPIC_PRESETS } from '../config/topics';
 
 type AtlasActions = {
   hide: (id: string) => void;
@@ -13,7 +13,7 @@ type AtlasActions = {
   setManyHidden: (ids: string[], isHidden: boolean) => void;
   setPickHandler: (handler: AtlasState['pickHandler']) => void;
   setSecondLanguage: (language: SecondLanguage) => void;
-  setTopic: (topic: Topic, preset?: ScenePreset) => void;
+  setTopic: (topic: Topic) => void;
   show: (id: string) => void;
   showAll: () => void;
   toggleLayer: (layer: Layer) => void;
@@ -76,11 +76,11 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
     }),
   setPickHandler: (pickHandler) => set({ pickHandler }),
   setSecondLanguage: (secondLanguage) => set({ secondLanguage }),
-  setTopic: (topic, preset = TOPIC_PRESETS[topic]) =>
+  setTopic: (topic) =>
     set((state) => ({
       isolatedId: null,
-      isSeeThrough: preset.isSeeThrough,
-      layers: getLayerState(preset.layers, state.layers.labels),
+      isSeeThrough: TOPIC_PRESETS[topic].isSeeThrough,
+      layers: getLayerState(TOPIC_PRESETS[topic].layers, state.layers.labels),
       topic,
     })),
   show: (id) =>
@@ -95,7 +95,15 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
       layers: { ...state.layers, bones: true },
     })),
   toggleLayer: (layer) =>
-    set((state) => ({ layers: { ...state.layers, [layer]: !state.layers[layer] } })),
+    set((state) => {
+      const layers = { ...state.layers, [layer]: !state.layers[layer] };
+      return {
+        isSeeThrough: INNER_LAYERS.includes(layer)
+          ? INNER_LAYERS.some((inner) => layers[inner])
+          : state.isSeeThrough,
+        layers,
+      };
+    }),
   toggleSeeThrough: () => set((state) => ({ isSeeThrough: !state.isSeeThrough })),
   topic: 'skull',
 }));

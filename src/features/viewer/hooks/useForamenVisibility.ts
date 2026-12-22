@@ -7,7 +7,7 @@ import { areConnected } from '../utils/connections';
 export const useForamenVisibility = (entity: ForamenEntity) => {
   const isExploded = useDissectionStore((state) => state.explode > 0);
   const isShown = useAtlasStore((state) => {
-    if (!state.layers.foramina || state.hiddenIds[entity.id]) return false;
+    if (!state.layers.bones || !state.layers.foramina || state.hiddenIds[entity.id]) return false;
     const isolated = state.isolatedId ? getEntity(state.isolatedId) : undefined;
     return !isolated || areConnected(entity, isolated);
   });
