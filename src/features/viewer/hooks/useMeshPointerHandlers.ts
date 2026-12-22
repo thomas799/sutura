@@ -29,12 +29,15 @@ export const useMeshPointerHandlers = (id: string) => {
     if (isHitClipped(event)) return;
     event.stopPropagation();
     if (event.delta > DRAG_THRESHOLD) return;
-    select(id);
+    const { pickHandler } = useAtlasStore.getState();
+    if (pickHandler) pickHandler(id);
+    else select(id);
   };
 
   const onDoubleClick = (event: ThreeEvent<MouseEvent>) => {
     if (isHitClipped(event)) return;
     event.stopPropagation();
+    if (useAtlasStore.getState().pickHandler) return;
     select(id);
     focusEntity(id);
   };

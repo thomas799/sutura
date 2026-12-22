@@ -1,26 +1,46 @@
-import type { SecondLanguage } from '@/shared';
+import type { Layer, SecondLanguage, Topic } from '@/shared';
 
 import bonesJson from './config/bones.json';
+import foraminaJson from './config/foramina.json';
 import landmarksJson from './config/landmarks.json';
+import musclesJson from './config/muscles.json';
+import nervesJson from './config/nerves.json';
 import { SIDE_ADVERBS, SIDE_LABELS } from './config/sideLabels';
 import suturesJson from './config/sutures.json';
+import vesselsJson from './config/vessels.json';
 import {
   type AtlasEntity,
   type Bone,
   type BoneEntity,
   boneSchema,
+  type Foramen,
+  type ForamenEntity,
+  foramenSchema,
   type Landmark,
   type LandmarkEntity,
   landmarkSchema,
+  type Muscle,
+  type MuscleEntity,
+  muscleSchema,
+  type Nerve,
+  type NerveEntity,
+  nerveSchema,
   type Side,
   type Suture,
   type SutureEntity,
   sutureSchema,
+  type Vessel,
+  type VesselEntity,
+  vesselSchema,
 } from './types';
 
 export const BONES: Bone[] = boneSchema.array().parse(bonesJson);
 export const SUTURES: Suture[] = sutureSchema.array().parse(suturesJson);
 export const LANDMARKS: Landmark[] = landmarkSchema.array().parse(landmarksJson);
+export const FORAMINA: Foramen[] = foramenSchema.array().parse(foraminaJson);
+export const NERVES: Nerve[] = nerveSchema.array().parse(nervesJson);
+export const MUSCLES: Muscle[] = muscleSchema.array().parse(musclesJson);
+export const VESSELS: Vessel[] = vesselSchema.array().parse(vesselsJson);
 
 export const BONE_ENTITIES: BoneEntity[] = BONES.flatMap((bone) =>
   bone.parts.map((part) => ({
@@ -49,8 +69,44 @@ export const LANDMARK_ENTITIES: LandmarkEntity[] = LANDMARKS.flatMap((landmark) 
   })),
 );
 
+export const FORAMEN_ENTITIES: ForamenEntity[] = FORAMINA.map((foramen) => ({
+  foramen,
+  id: foramen.id,
+  kind: 'foramen',
+  latin: foramen.names.la,
+}));
+
+export const NERVE_ENTITIES: NerveEntity[] = NERVES.map((nerve) => ({
+  id: nerve.id,
+  kind: 'nerve',
+  latin: nerve.names.la,
+  nerve,
+}));
+
+export const MUSCLE_ENTITIES: MuscleEntity[] = MUSCLES.map((muscle) => ({
+  id: muscle.id,
+  kind: 'muscle',
+  latin: muscle.names.la,
+  muscle,
+}));
+
+export const VESSEL_ENTITIES: VesselEntity[] = VESSELS.map((vessel) => ({
+  id: vessel.id,
+  kind: 'vessel',
+  latin: vessel.names.la,
+  vessel,
+}));
+
 const ENTITY_BY_ID = new Map<string, AtlasEntity>(
-  [...BONE_ENTITIES, ...SUTURE_ENTITIES, ...LANDMARK_ENTITIES].map((entity) => [entity.id, entity]),
+  [
+    ...BONE_ENTITIES,
+    ...SUTURE_ENTITIES,
+    ...LANDMARK_ENTITIES,
+    ...FORAMEN_ENTITIES,
+    ...NERVE_ENTITIES,
+    ...MUSCLE_ENTITIES,
+    ...VESSEL_ENTITIES,
+  ].map((entity) => [entity.id, entity]),
 );
 
 export const getEntity = (id: string) => ENTITY_BY_ID.get(id);
@@ -70,10 +126,58 @@ const getEntityContent = (entity: AtlasEntity) => {
   switch (entity.kind) {
     case 'bone':
       return entity.bone;
+    case 'foramen':
+      return entity.foramen;
     case 'landmark':
       return entity.landmark;
+    case 'muscle':
+      return entity.muscle;
+    case 'nerve':
+      return entity.nerve;
     case 'suture':
       return entity.suture;
+    case 'vessel':
+      return entity.vessel;
+  }
+};
+
+// Paired bones and landmarks share one content record, so this id is the same for both sides.
+export const getContentId = (entity: AtlasEntity) => getEntityContent(entity).id;
+
+// Bones are always on screen, so they belong to no layer and no topic of their own.
+export const getEntityPlacement = (entity: AtlasEntity): null | { layer: Layer; topic: Topic } => {
+  switch (entity.kind) {
+    case 'bone':
+      return null;
+    case 'foramen':
+      return { layer: 'foramina', topic: 'nerves' };
+    case 'landmark':
+      return { layer: 'landmarks', topic: 'skull' };
+    case 'muscle':
+      return { layer: 'muscles', topic: 'muscles' };
+    case 'nerve':
+      return { layer: 'nerves', topic: 'nerves' };
+    case 'suture':
+      return { layer: 'sutures', topic: 'skull' };
+    case 'vessel':
+      return { layer: 'vessels', topic: 'vessels' };
+  }
+};
+
+export const getEntityView = (entity: AtlasEntity) => {
+  switch (entity.kind) {
+    case 'bone':
+    case 'landmark':
+    case 'suture':
+      return null;
+    case 'foramen':
+      return entity.foramen.view;
+    case 'muscle':
+      return entity.muscle.view;
+    case 'nerve':
+      return entity.nerve.view;
+    case 'vessel':
+      return entity.vessel.view;
   }
 };
 
@@ -99,7 +203,7 @@ export const searchEntities = (query: string): AtlasEntity[] => {
 
 export const getEntityTitle = (entity: AtlasEntity, language: 'en' | SecondLanguage) => {
   const name = getEntityNames(entity)[language];
-  if (entity.kind === 'suture' || !entity.side) return name;
+  if (!('side' in entity) || !entity.side) return name;
 
   const sideLabels = entity.kind === 'bone' ? SIDE_LABELS : SIDE_ADVERBS;
   return `${name}, ${sideLabels[language][entity.side]}`;

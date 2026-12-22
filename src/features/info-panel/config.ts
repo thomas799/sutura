@@ -1,4 +1,11 @@
-import type { SecondLanguage } from '@/shared';
+import type { Nerve } from '@/features/atlas-content';
+import type { SecondLanguage, UiTextKey } from '@/shared';
+
+export const FIBER_TEXT_KEYS: Record<Nerve['fibers'], UiTextKey> = {
+  mixed: 'fibersMixed',
+  motor: 'fibersMotor',
+  sensory: 'fibersSensory',
+};
 
 type SourceNames = { en: string; secondLanguage: SecondLanguage; translated: string };
 

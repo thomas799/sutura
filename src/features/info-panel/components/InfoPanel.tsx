@@ -6,15 +6,9 @@ import {
 } from '@/features/atlas-content';
 import { useAtlasStore, useUiText } from '@/shared';
 
-import {
-  getBoneLandmarkIds,
-  getBoneNeighbourIds,
-  getBoneSutureIds,
-  getLandmarkBoneIds,
-  getLandmarkSutureIds,
-  getSutureBoneIds,
-} from '../utils';
+import { getEntityRelations } from '../utils';
 import { EntityActions } from './EntityActions';
+import { FactList } from './FactList';
 import { LinkList } from './LinkList';
 import { SourceList } from './SourceList';
 
@@ -33,7 +27,10 @@ export const InfoPanel = () => {
     <aside className="flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-white/10 bg-slate-900 p-4">
       <header className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-semibold text-white">{entity.latin}</h2>
+          <h2 className="text-xl font-semibold text-white">
+            {entity.latin}
+            {entity.kind === 'nerve' && ` (${entity.nerve.number})`}
+          </h2>
           <p className="text-sm text-slate-300">{getEntityTitle(entity, secondLanguage)}</p>
           <p className="text-xs text-slate-500">{getEntityTitle(entity, 'en')}</p>
         </div>
@@ -54,22 +51,10 @@ export const InfoPanel = () => {
       <p className="text-sm leading-relaxed text-slate-200">
         {getEntityDescription(entity, secondLanguage)}
       </p>
-      {entity.kind === 'bone' && (
-        <>
-          <LinkList ids={getBoneNeighbourIds(entity)} title={text.neighbours} />
-          <LinkList ids={getBoneSutureIds(entity)} title={text.sutures} />
-          <LinkList ids={getBoneLandmarkIds(entity)} title={text.landmarks} />
-        </>
-      )}
-      {entity.kind === 'suture' && (
-        <LinkList ids={getSutureBoneIds(entity)} title={text.sutureBones} />
-      )}
-      {entity.kind === 'landmark' && (
-        <>
-          <LinkList ids={getLandmarkBoneIds(entity)} title={text.landmarkBones} />
-          <LinkList ids={getLandmarkSutureIds(entity)} title={text.sutures} />
-        </>
-      )}
+      <FactList entity={entity} />
+      {getEntityRelations(entity).map(({ ids, titleKey }) => (
+        <LinkList ids={ids} key={titleKey} title={text[titleKey]} />
+      ))}
       <EntityActions id={entity.id} />
       <SourceList entity={entity} />
     </aside>

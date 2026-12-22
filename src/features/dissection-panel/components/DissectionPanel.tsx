@@ -1,5 +1,5 @@
 import { CALVARIA_CUT_OFFSET, setCameraView } from '@/features/viewer';
-import { useDissectionStore, useUiText } from '@/shared';
+import { useAtlasStore, useDissectionStore, useUiText } from '@/shared';
 
 import { SECTION_OPTIONS } from '../config';
 import { RangeField } from './RangeField';
@@ -10,6 +10,8 @@ export const DissectionPanel = () => {
   const section = useDissectionStore((state) => state.section);
   const sectionOffset = useDissectionStore((state) => state.sectionOffset);
   const explode = useDissectionStore((state) => state.explode);
+  const isSeeThrough = useAtlasStore((state) => state.isSeeThrough);
+  const toggleSeeThrough = useAtlasStore((state) => state.toggleSeeThrough);
   const setSection = useDissectionStore((state) => state.setSection);
   const setSectionOffset = useDissectionStore((state) => state.setSectionOffset);
   const setExplode = useDissectionStore((state) => state.setExplode);
@@ -31,6 +33,18 @@ export const DissectionPanel = () => {
       >
         {text.removeCalvaria}
       </button>
+      <label
+        className="flex cursor-pointer items-center gap-2 text-xs text-slate-200"
+        title={text.hintSeeThrough}
+      >
+        <input
+          checked={isSeeThrough}
+          className="size-4 accent-blue-500"
+          onChange={toggleSeeThrough}
+          type="checkbox"
+        />
+        {text.seeThrough}
+      </label>
       <div className="flex flex-col gap-1">
         <span className="text-xs text-slate-300">{text.section}</span>
         <div className="flex flex-wrap gap-1">

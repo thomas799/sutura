@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 
-import type { ColorMode, Layer, SecondLanguage } from '../types';
+import type { ColorMode, Layer, SecondLanguage, Topic } from '../types';
+
+import { TOPIC_PRESETS } from '../config/topics';
 
 type AtlasActions = {
   hide: (id: string) => void;
@@ -9,10 +11,13 @@ type AtlasActions = {
   setColorMode: (mode: ColorMode) => void;
   setHovered: (id: null | string) => void;
   setManyHidden: (ids: string[], isHidden: boolean) => void;
+  setPickHandler: (handler: AtlasState['pickHandler']) => void;
   setSecondLanguage: (language: SecondLanguage) => void;
+  setTopic: (topic: Topic) => void;
   show: (id: string) => void;
   showAll: () => void;
   toggleLayer: (layer: Layer) => void;
+  toggleSeeThrough: () => void;
 };
 
 type AtlasState = {
@@ -20,9 +25,26 @@ type AtlasState = {
   hiddenIds: Record<string, true>;
   hoveredId: null | string;
   isolatedId: null | string;
+  isSeeThrough: boolean;
   layers: Record<Layer, boolean>;
+  // Set while a quiz runs: clicks on the model go here instead of opening a card, names stay hidden.
+  pickHandler: ((id: string) => void) | null;
   secondLanguage: SecondLanguage;
   selectedId: null | string;
+  topic: Topic;
+};
+
+const getTopicLayers = (topic: Topic, isLabelled: boolean): Record<Layer, boolean> => {
+  const { layers } = TOPIC_PRESETS[topic];
+  return {
+    foramina: layers.includes('foramina'),
+    labels: isLabelled,
+    landmarks: layers.includes('landmarks'),
+    muscles: layers.includes('muscles'),
+    nerves: layers.includes('nerves'),
+    sutures: layers.includes('sutures'),
+    vessels: layers.includes('vessels'),
+  };
 };
 
 export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
@@ -37,7 +59,9 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
   hoveredId: null,
   isolate: (id) => set({ isolatedId: id, selectedId: id }),
   isolatedId: null,
-  layers: { labels: false, landmarks: true, sutures: true },
+  isSeeThrough: false,
+  layers: getTopicLayers('skull', false),
+  pickHandler: null,
   secondLanguage: 'ru',
   select: (id) => set({ selectedId: id }),
   selectedId: null,
@@ -52,7 +76,15 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
       }
       return { hiddenIds };
     }),
+  setPickHandler: (pickHandler) => set({ pickHandler }),
   setSecondLanguage: (secondLanguage) => set({ secondLanguage }),
+  setTopic: (topic) =>
+    set((state) => ({
+      isolatedId: null,
+      isSeeThrough: TOPIC_PRESETS[topic].isSeeThrough,
+      layers: getTopicLayers(topic, state.layers.labels),
+      topic,
+    })),
   show: (id) =>
     set((state) => {
       const { [id]: _shown, ...hiddenIds } = state.hiddenIds;
@@ -61,4 +93,6 @@ export const useAtlasStore = create<AtlasActions & AtlasState>()((set) => ({
   showAll: () => set({ hiddenIds: {}, isolatedId: null }),
   toggleLayer: (layer) =>
     set((state) => ({ layers: { ...state.layers, [layer]: !state.layers[layer] } })),
+  toggleSeeThrough: () => set((state) => ({ isSeeThrough: !state.isSeeThrough })),
+  topic: 'skull',
 }));

@@ -4,7 +4,7 @@ import { Box3, type Mesh, Vector3 } from 'three';
 
 import type { MeshSource } from '../types';
 
-import { MODEL_URL } from '../config';
+import { SKULL_MODEL_URL } from '../config';
 
 const FALLBACK_NORMAL = new Vector3(0, 0, 1);
 
@@ -29,9 +29,9 @@ const getLabelAnchor = (mesh: Mesh, center: Vector3) => {
   return { anchor, normal };
 };
 
-// The model ships without normals to stay small; smooth normals are rebuilt on load.
-export const useSkullModel = () => {
-  const { scene } = useGLTF(MODEL_URL);
+// Models ship without normals to stay small; smooth normals are rebuilt on load.
+export const useModelSources = (url: string) => {
+  const { scene } = useGLTF(url);
 
   return useMemo(() => {
     const sources = new Map<string, MeshSource>();
@@ -56,4 +56,4 @@ export const useSkullModel = () => {
   }, [scene]);
 };
 
-useGLTF.preload(MODEL_URL);
+useGLTF.preload(SKULL_MODEL_URL);

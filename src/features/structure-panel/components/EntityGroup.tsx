@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import type { AtlasEntity } from '@/features/atlas-content';
 
 import { useAtlasStore, useUiText } from '@/shared';
@@ -5,18 +7,22 @@ import { useAtlasStore, useUiText } from '@/shared';
 import { EntityRow } from './EntityRow';
 import { VisibilityCheckbox } from './VisibilityCheckbox';
 
-type EntityGroupProps = { entities: AtlasEntity[]; title: string };
+type EntityGroupProps = { entities: AtlasEntity[]; isInitiallyOpen: boolean; title: string };
 
-const getSwatch = (entity: AtlasEntity) =>
-  entity.kind === 'suture' ? entity.suture.color : undefined;
+const getSwatch = (entity: AtlasEntity) => {
+  if (entity.kind === 'suture') return entity.suture.color;
+  return entity.kind === 'nerve' ? entity.nerve.color : undefined;
+};
 
-export const EntityGroup = ({ entities, title }: EntityGroupProps) => {
+export const EntityGroup = ({ entities, isInitiallyOpen, title }: EntityGroupProps) => {
   const text = useUiText();
+  const [isOpen, setIsOpen] = useState(isInitiallyOpen);
   const hiddenCount = useAtlasStore(
     (state) => entities.filter((entity) => state.hiddenIds[entity.id]).length,
   );
   const setManyHidden = useAtlasStore((state) => state.setManyHidden);
 
+  const handleToggle = () => setIsOpen(!isOpen);
   const handleVisibilityChange = (isVisible: boolean) =>
     setManyHidden(
       entities.map((entity) => entity.id),
@@ -32,13 +38,26 @@ export const EntityGroup = ({ entities, title }: EntityGroupProps) => {
           label={hiddenCount === 0 ? text.hide : text.show}
           onChange={handleVisibilityChange}
         />
-        {title}
+        <button
+          aria-expanded={isOpen}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left uppercase tracking-wide hover:text-slate-200"
+          onClick={handleToggle}
+          type="button"
+        >
+          <span className="min-w-0 flex-1">{title}</span>
+          <span className="font-normal text-slate-500">{entities.length}</span>
+          <span aria-hidden className={isOpen ? 'rotate-90' : ''}>
+            ›
+          </span>
+        </button>
       </h3>
-      <ul>
-        {entities.map((entity) => (
-          <EntityRow entity={entity} key={entity.id} swatch={getSwatch(entity)} />
-        ))}
-      </ul>
+      {isOpen && (
+        <ul>
+          {entities.map((entity) => (
+            <EntityRow entity={entity} key={entity.id} swatch={getSwatch(entity)} />
+          ))}
+        </ul>
+      )}
     </section>
   );
 };

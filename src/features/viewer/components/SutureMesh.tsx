@@ -1,5 +1,3 @@
-import type { Object3D } from 'three';
-
 import type { SutureEntity } from '@/features/atlas-content';
 
 import { useAtlasStore, useDissectionStore } from '@/shared';
@@ -8,9 +6,9 @@ import type { MeshSource } from '../types';
 
 import { SELECTED_EMISSIVE } from '../config';
 import { useMeshPointerHandlers } from '../hooks/useMeshPointerHandlers';
+import { useSceneObject } from '../hooks/useSceneObject';
 import { useSectionPlanes } from '../hooks/useSectionPlanes';
 import { useSutureVisibility } from '../hooks/useSutureVisibility';
-import { sceneRegistry } from '../sceneRegistry';
 
 type SutureMeshProps = { entity: SutureEntity; source: MeshSource };
 
@@ -23,10 +21,7 @@ export const SutureMesh = ({ entity, source }: SutureMeshProps) => {
   const handlers = useMeshPointerHandlers(entity.id);
   const planes = useSectionPlanes();
 
-  const register = (object: null | Object3D) => {
-    if (object) sceneRegistry.objects.set(entity.id, object);
-    else sceneRegistry.objects.delete(entity.id);
-  };
+  const register = useSceneObject(entity.id);
 
   return (
     <mesh
